@@ -1,0 +1,94 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  buildMailtoUrl,
+  filterTechStack,
+  formatMilestoneDisplay,
+  getActiveSectionFromOffsets,
+  validateContactForm,
+} from './portfolioLogic';
+import { portfolioData } from '../data/portfolioData';
+
+test('validateContactForm rejects empty and invalid fields', () => {
+  const result = validateContactForm({
+    name: 'A',
+    email: 'invalid-email',
+    subject: 'Hi',
+    message: 'Short',
+  });
+
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.name);
+  assert.ok(result.errors.email);
+  assert.ok(result.errors.subject);
+  assert.ok(result.errors.message);
+});
+
+test('validateContactForm accepts valid input', () => {
+  const result = validateContactForm({
+    name: 'Rohan Sharma',
+    email: 'rohan@example.com',
+    subject: 'AI/ML Collaboration',
+    message: 'Would love to collaborate on a machine learning study project.',
+  });
+
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.errors, {});
+});
+
+test('buildMailtoUrl constructs an encoded mailto URL', () => {
+  const url = buildMailtoUrl('aadityasinghnegi1005@gmail.com', {
+    name: 'Rohan',
+    email: 'rohan@example.com',
+    subject: 'Hello Aditya',
+    message: 'Let us build something together.',
+  });
+
+  assert.ok(url.startsWith('mailto:aadityasinghnegi1005@gmail.com?'));
+  assert.ok(url.includes('subject=Hello%20Aditya'));
+  assert.ok(url.includes('Rohan'));
+});
+
+test('filterTechStack returns all items or filters by category', () => {
+  const all = filterTechStack(portfolioData.techStack.items, 'all');
+  assert.equal(all.length, portfolioData.techStack.items.length);
+
+  const aiMl = filterTechStack(portfolioData.techStack.items, 'ai-ml');
+  assert.ok(aiMl.length > 0);
+  assert.ok(aiMl.every((item) => item.category === 'ai-ml'));
+});
+
+test('formatMilestoneDisplay avoids fake numbers when value is null', () => {
+  const nullDisplay = formatMilestoneDisplay({
+    id: 'projects',
+    label: 'PROJECTS BUILT',
+    value: null,
+    statusText: 'IN PROGRESS',
+  });
+  assert.deepEqual(nullDisplay, { primary: 'IN PROGRESS', isNumeric: false });
+
+  const numericDisplay = formatMilestoneDisplay({
+    id: 'projects',
+    label: 'PROJECTS BUILT',
+    value: 3,
+    suffix: '+',
+    statusText: 'IN PROGRESS',
+  });
+  assert.deepEqual(numericDisplay, { primary: '03+', isNumeric: true });
+});
+
+test('getActiveSectionFromOffsets resolves the section at scroll position', () => {
+  const offsets = [
+    { id: 'home', top: 0 },
+    { id: 'about', top: 800 },
+    { id: 'projects', top: 2400 },
+    { id: 'ai-ml', top: 1600 },
+    { id: 'contact', top: 4200 },
+  ];
+
+  assert.equal(getActiveSectionFromOffsets(offsets, 0), 'home');
+  assert.equal(getActiveSectionFromOffsets(offsets, 720), 'about');
+  assert.equal(getActiveSectionFromOffsets(offsets, 1800), 'ai-ml');
+  assert.equal(getActiveSectionFromOffsets(offsets, 2400), 'projects');
+  assert.equal(getActiveSectionFromOffsets(offsets, 5000), 'contact');
+});
