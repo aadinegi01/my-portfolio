@@ -92,3 +92,20 @@ test('getActiveSectionFromOffsets resolves the section at scroll position', () =
   assert.equal(getActiveSectionFromOffsets(offsets, 2400), 'projects');
   assert.equal(getActiveSectionFromOffsets(offsets, 5000), 'contact');
 });
+
+test('verified hackathon participation and certificate counts match portfolio records', () => {
+  const hackathonsStat = portfolioData.milestones.stats.find((s) => s.id === 'hackathons');
+  const certStat = portfolioData.milestones.stats.find((s) => s.id === 'certifications');
+
+  assert.ok(hackathonsStat);
+  assert.ok(certStat);
+  assert.deepEqual(formatMilestoneDisplay(hackathonsStat), { primary: '01', isNumeric: true });
+  assert.deepEqual(formatMilestoneDisplay(certStat), { primary: '01', isNumeric: true });
+
+  assert.equal(portfolioData.milestones.hackathons.length, 1);
+  assert.equal(portfolioData.milestones.hackathons[0].certificateId, 'CERT-2026-0006');
+  assert.equal(
+    portfolioData.milestones.hackathons[0].certificateUrl,
+    '/assets/aistudio/certificate_Aaditya_Singh_Negi_CERT-2026-0006_a98b169e.pdf',
+  );
+});

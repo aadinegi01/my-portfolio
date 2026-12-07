@@ -63,6 +63,20 @@ export interface StatMilestone {
   statusText: string;
 }
 
+export interface HackathonMilestone {
+  id: string;
+  index: string;
+  title: string;
+  format: string;
+  date: string;
+  location: string;
+  role: string;
+  certificateId: string;
+  certificateUrl: string;
+  partners: readonly string[];
+  description: string;
+}
+
 export const portfolioData = {
   brand: {
     wordmark: 'ADITYA.DEV',
@@ -181,14 +195,6 @@ export const portfolioData = {
         proficiency: null,
       },
       {
-        id: 'javascript',
-        name: 'JavaScript',
-        category: 'languages',
-        categoryLabel: 'Programming Languages',
-        focusNote: 'Interactive web interfaces and full-stack logic',
-        proficiency: null,
-      },
-      {
         id: 'c-lang',
         name: 'C',
         category: 'languages',
@@ -222,35 +228,11 @@ export const portfolioData = {
         proficiency: null,
       },
       {
-        id: 'dl',
-        name: 'Deep Learning',
-        category: 'ai-ml',
-        categoryLabel: 'AI & Machine Learning',
-        focusNote: 'Multi-layer representations and gradient optimization',
-        proficiency: null,
-      },
-      {
         id: 'data-analysis',
         name: 'Data Analysis',
         category: 'ai-ml',
         categoryLabel: 'AI & Machine Learning',
         focusNote: 'Exploring datasets, cleaning, and statistical insight',
-        proficiency: null,
-      },
-      {
-        id: 'neural-networks',
-        name: 'Neural Networks',
-        category: 'ai-ml',
-        categoryLabel: 'AI & Machine Learning',
-        focusNote: 'Perceptrons, activation functions, and backpropagation',
-        proficiency: null,
-      },
-      {
-        id: 'nlp',
-        name: 'Natural Language Processing',
-        category: 'ai-ml',
-        categoryLabel: 'AI & Machine Learning',
-        focusNote: 'Tokenization, embeddings, and language understanding',
         proficiency: null,
       },
       {
@@ -278,30 +260,6 @@ export const portfolioData = {
         focusNote: 'Responsive layouts, grid systems, and motion',
         proficiency: null,
       },
-      {
-        id: 'js-web',
-        name: 'JavaScript',
-        category: 'web',
-        categoryLabel: 'Web Development',
-        focusNote: 'Client-side interactivity and asynchronous APIs',
-        proficiency: null,
-      },
-      {
-        id: 'react',
-        name: 'React',
-        category: 'web',
-        categoryLabel: 'Web Development',
-        focusNote: 'Modular UI components and declarative state',
-        proficiency: null,
-      },
-      {
-        id: 'nodejs',
-        name: 'Node.js',
-        category: 'web',
-        categoryLabel: 'Web Development',
-        focusNote: 'Server-side JavaScript runtimes and REST endpoints',
-        proficiency: null,
-      },
       // D. Developer Tools
       {
         id: 'git',
@@ -325,14 +283,6 @@ export const portfolioData = {
         category: 'tools',
         categoryLabel: 'Developer Tools',
         focusNote: 'Primary editor for software and web workflows',
-        proficiency: null,
-      },
-      {
-        id: 'jupyter',
-        name: 'Jupyter Notebook',
-        category: 'tools',
-        categoryLabel: 'Developer Tools',
-        focusNote: 'Interactive notebooks for Python and ML exploration',
         proficiency: null,
       },
     ] as TechItem[],
@@ -493,6 +443,15 @@ export const portfolioData = {
         confirmed: true,
       },
       {
+        id: 'promptwars-devlinkhub-2026',
+        phaseLabel: '01 DEC 2026',
+        category: 'HACKATHON',
+        title: 'PromptWars × DevLinkHub — 8-Hour AI Buildathon',
+        description:
+          'Participated in an 8-hour AI Buildathon at Bansal Institute of Science and Technology (BIST), Bhopal, applying AI technologies, creativity, and problem-solving under challenge conditions (Certificate ID: CERT-2026-0006).',
+        confirmed: true,
+      },
+      {
         id: 'next-chapter',
         phaseLabel: 'UPCOMING',
         category: 'ROADMAP',
@@ -504,7 +463,7 @@ export const portfolioData = {
     ] as JourneyMilestone[],
   },
   milestones: {
-    sectionLabel: '06 / MILESTONES',
+    sectionLabel: '06 / MILESTONES & HACKATHONS',
     sectionNumber: '06',
     headingLines: ['LEARNING. BUILDING. IMPROVING.'],
     stats: [
@@ -523,16 +482,39 @@ export const portfolioData = {
       {
         id: 'certifications',
         label: 'CERTIFICATIONS',
-        value: null,
-        statusText: 'UPCOMING',
+        value: 1,
+        statusText: 'VERIFIED',
       },
       {
         id: 'hackathons',
         label: 'HACKATHONS & EVENTS',
-        value: null,
-        statusText: 'OPEN TO JOIN',
+        value: 1,
+        statusText: 'PARTICIPATED',
       },
     ] as StatMilestone[],
+    hackathons: [
+      {
+        id: 'promptwars-devlinkhub-2026',
+        index: '01',
+        title: 'PromptWars × DevLinkHub',
+        format: '8-Hour AI Buildathon',
+        date: '01 December 2026',
+        location: 'Bansal Institute of Science and Technology (BIST), Bhopal',
+        role: 'Participant · Certificate of Participation',
+        certificateId: 'CERT-2026-0006',
+        certificateUrl: '/assets/aistudio/certificate_Aaditya_Singh_Negi_CERT-2026-0006_a98b169e.pdf',
+        partners: [
+          'Bansal Group of Institutes',
+          'DevLinkHub',
+          'H2S',
+          'Google for Developers',
+          'DNDC',
+          'Build with AI',
+        ],
+        description:
+          'Successfully participated in PromptWars × DevLinkHub, an 8-hour AI Buildathon held on 1st December 2026 at Bansal Institute of Science and Technology, Bhopal — demonstrating creativity, problem-solving abilities, and practical application of AI technologies while developing solutions during the challenge.',
+      },
+    ] as HackathonMilestone[],
   },
   contact: {
     sectionLabel: '07 / GET IN TOUCH',
