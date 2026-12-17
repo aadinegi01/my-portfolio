@@ -12,8 +12,11 @@ export function AIExploration() {
   const activeTopic =
     topics.find((topic) => topic.id === selectedId) ?? topics[0];
 
-  // Build unique bidirectional edge list for SVG neural topology
-  const edgePairs: Array<{ from: (typeof topics)[number]; to: (typeof topics)[number]; key: string }> = [];
+  const edgePairs: Array<{
+    from: (typeof topics)[number];
+    to: (typeof topics)[number];
+    key: string;
+  }> = [];
   const seenEdges = new Set<string>();
 
   for (const topic of topics) {
@@ -31,41 +34,40 @@ export function AIExploration() {
   return (
     <section
       id="ai-ml"
-      className="scroll-mt-16 border-b border-[#242424] bg-[#050505] relative overflow-hidden"
+      className="scroll-mt-20 bg-[#0F3F2B] text-[#EFE7DA] border-b border-[#EFE7DA]/15"
     >
-      <div className="max-w-[1380px] mx-auto border-x border-[#242424]">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 space-y-12">
         {/* Section Header */}
-        <div className="p-6 sm:p-10 lg:p-12 border-b border-[#242424] grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <div className="lg:col-span-7">
-            <p className="font-mono-tech text-[11px] tracking-[0.18em] uppercase text-[#A0A0A0] mb-4">
-              <span className="text-[#E50935]">03</span> / BEYOND THE CODE
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[#EFE7DA]/15 pb-8">
+          <div className="lg:col-span-7 space-y-3">
+            <p className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#EFE7DA]/70">
+              <span className="text-[#E83B2B] font-medium">03</span> · Beyond The Code
             </p>
-            <h2 className="font-display text-[clamp(3.1rem,5.5vw,5.25rem)] leading-[0.9] tracking-[0.02em] text-white uppercase">
-              {portfolioData.aiExploration.headingLines.map((line, i) => (
-                <span key={line} className="block">
-                  {i === 1 ? <span className="text-[#E50935]">{line}</span> : line}
-                </span>
-              ))}
+            <h2 className="font-editorial font-semibold text-[clamp(2.6rem,4.8vw,4.4rem)] leading-[0.96] tracking-[-0.02em] text-[#EFE7DA] text-balance">
+              Exploring{' '}
+              <span className="italic font-medium text-[#E83B2B]">
+                Artificial Intelligence.
+              </span>
             </h2>
           </div>
 
           <div className="lg:col-span-5">
-            <p className="text-sm leading-relaxed text-[#A0A0A0]">
+            <p className="text-sm sm:text-[15px] leading-relaxed text-[#EFE7DA]/80">
               {portfolioData.aiExploration.subtitle}
             </p>
           </div>
         </div>
 
-        {/* Interactive Neural Topology + Domain Explorer */}
-        <div className="grid grid-cols-1 lg:grid-cols-12">
+        {/* Interactive Editorial Topology Map + Topic List */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Interactive Neural Map Canvas */}
-          <div className="lg:col-span-6 p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-[#242424] bg-[#0A0A0A] flex flex-col justify-between gap-6">
-            <div className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#656565]">
-              <span>NEURAL TOPOLOGY EXPLORER</span>
-              <span className="text-[#E50935]">AREA OF INTEREST · {activeTopic.index}</span>
+          <div className="lg:col-span-6 space-y-6">
+            <div className="flex items-center justify-between font-mono-tech text-[10.5px] tracking-[0.16em] uppercase text-[#EFE7DA]/65">
+              <span>Neural Topology Explorer</span>
+              <span className="text-[#E83B2B]">Area · {activeTopic.index}</span>
             </div>
 
-            <div className="relative border border-[#242424] bg-[#050505] bg-editorial-grid aspect-[16/11] w-full overflow-hidden">
+            <div className="relative border border-[#EFE7DA]/20 bg-[#09291c] aspect-[16/11] w-full overflow-hidden">
               <svg
                 viewBox="0 0 100 100"
                 preserveAspectRatio="xMidYMid meet"
@@ -84,9 +86,9 @@ export function AIExploration() {
                       y1={from.nodeCoords.y}
                       x2={to.nodeCoords.x}
                       y2={to.nodeCoords.y}
-                      stroke={isConnectedToActive ? '#E50935' : '#242424'}
-                      strokeWidth={isConnectedToActive ? 0.55 : 0.3}
-                      strokeOpacity={isConnectedToActive ? 0.9 : 0.85}
+                      stroke={isConnectedToActive ? '#E83B2B' : 'rgba(239,231,218,0.16)'}
+                      strokeWidth={isConnectedToActive ? 0.6 : 0.3}
+                      strokeOpacity={isConnectedToActive ? 0.95 : 0.85}
                     />
                   );
                 })}
@@ -106,7 +108,7 @@ export function AIExploration() {
                           cx={topic.nodeCoords.x}
                           cy={topic.nodeCoords.y}
                           r="6.5"
-                          fill="rgba(229, 9, 53, 0.18)"
+                          fill="rgba(232, 59, 43, 0.22)"
                         />
                       )}
                       <circle
@@ -115,19 +117,19 @@ export function AIExploration() {
                         r={isActive ? 3.2 : isNeighbor ? 2.4 : 1.9}
                         fill={
                           isActive
-                            ? '#E50935'
+                            ? '#E83B2B'
                             : isNeighbor
-                              ? '#FFFFFF'
-                              : '#656565'
+                              ? '#EFE7DA'
+                              : 'rgba(239,231,218,0.45)'
                         }
-                        stroke="#050505"
+                        stroke="#09291c"
                         strokeWidth="0.6"
                       />
                       <text
                         x={topic.nodeCoords.x}
                         y={topic.nodeCoords.y - 4.8}
                         textAnchor="middle"
-                        fill={isActive ? '#FFFFFF' : '#A0A0A0'}
+                        fill={isActive ? '#EFE7DA' : 'rgba(239,231,218,0.7)'}
                         fontSize="3.1"
                         fontFamily="JetBrains Mono, monospace"
                         letterSpacing="0.06em"
@@ -146,27 +148,27 @@ export function AIExploration() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.2 }}
-              className="border border-[#242424] bg-[#050505] p-5 sm:p-6"
+              className="border border-[#EFE7DA]/20 bg-[#09291c] p-6"
             >
               <div className="flex items-center justify-between gap-4 mb-2">
-                <span className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#E50935]">
+                <span className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#E83B2B]">
                   {activeTopic.focusTag}
                 </span>
-                <span className="font-mono-tech text-[11px] text-[#656565]">
+                <span className="font-mono-tech text-[11px] text-[#EFE7DA]/60 tabular-nums">
                   {activeTopic.index} / 06
                 </span>
               </div>
-              <h3 className="font-display text-3xl tracking-wide text-white uppercase">
+              <h3 className="font-editorial text-3xl font-semibold text-[#EFE7DA]">
                 {activeTopic.title}
               </h3>
-              <p className="text-sm text-[#A0A0A0] mt-2 leading-relaxed">
+              <p className="text-sm text-[#EFE7DA]/80 mt-2 leading-relaxed">
                 {activeTopic.description}
               </p>
             </motion.div>
           </div>
 
-          {/* 6 Topic Selector Rows */}
-          <div className="lg:col-span-6 divide-y divide-[#242424]">
+          {/* 6 Interactive Domain Selectors */}
+          <div className="lg:col-span-6 divide-y divide-[#EFE7DA]/15 border-y border-[#EFE7DA]/15">
             {topics.map((topic, index) => {
               const isSelected = topic.id === activeTopic.id;
               return (
@@ -175,34 +177,34 @@ export function AIExploration() {
                   type="button"
                   onClick={() => setSelectedId(topic.id)}
                   aria-pressed={isSelected}
-                  className={`w-full text-left p-6 sm:px-8 sm:py-7 transition-colors flex items-start justify-between gap-6 ${
+                  className={`w-full text-left px-5 py-5 sm:px-6 sm:py-6 transition-colors flex items-start justify-between gap-6 cursor-pointer ${
                     isSelected
-                      ? 'bg-[#101010]'
-                      : 'bg-[#050505] hover:bg-[#0A0A0A]'
+                      ? 'bg-[#09291c]'
+                      : 'bg-transparent hover:bg-[#EFE7DA]/[0.04]'
                   }`}
                 >
                   <div className="flex items-start gap-5">
                     <span
-                      className={`font-display text-3xl leading-none tabular-nums ${
-                        isSelected ? 'text-[#E50935]' : 'text-[#656565]'
+                      className={`font-editorial text-2xl sm:text-3xl leading-none tabular-nums ${
+                        isSelected ? 'text-[#E83B2B] italic' : 'text-[#EFE7DA]/45'
                       }`}
                     >
                       {topic.index}
                     </span>
                     <div>
-                      <h3 className="font-display text-2xl sm:text-[28px] leading-tight tracking-wide text-white uppercase">
+                      <h3 className="font-editorial text-2xl sm:text-[26px] font-semibold leading-tight text-[#EFE7DA]">
                         {topic.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#A0A0A0] mt-1.5 leading-relaxed max-w-lg">
+                      <p className="text-xs sm:text-sm text-[#EFE7DA]/75 mt-1.5 leading-relaxed max-w-lg">
                         {topic.description}
                       </p>
                     </div>
                   </div>
 
-                  {/* LUMORA-inspired square progress indicator blocks */}
+                  {/* Subtle Editorial Progression Squares */}
                   <div
                     aria-hidden="true"
-                    className="hidden sm:flex items-center gap-1 pt-2 shrink-0"
+                    className="hidden sm:flex items-center gap-1.5 pt-2 shrink-0"
                   >
                     {topics.map((t, dotIdx) => (
                       <span
@@ -210,9 +212,9 @@ export function AIExploration() {
                         className={`w-1.5 h-1.5 ${
                           dotIdx <= index
                             ? isSelected
-                              ? 'bg-[#E50935]'
-                              : 'bg-white'
-                            : 'bg-[#242424]'
+                              ? 'bg-[#E83B2B]'
+                              : 'bg-[#EFE7DA]/80'
+                            : 'bg-[#EFE7DA]/15'
                         }`}
                       />
                     ))}

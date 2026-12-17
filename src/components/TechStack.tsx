@@ -7,9 +7,7 @@ import {
   Database,
   FileCode2,
   GitBranch,
-  Globe,
   Layers,
-  Terminal,
   Wrench,
 } from 'lucide-react';
 import { portfolioData, type TechCategoryId, type TechItem } from '../data/portfolioData';
@@ -18,34 +16,24 @@ import { filterTechStack } from '../utils/portfolioLogic';
 function getTechIcon(item: TechItem) {
   switch (item.id) {
     case 'python':
-    case 'javascript':
-    case 'js-web':
     case 'c-lang':
     case 'cpp':
       return FileCode2;
     case 'ai':
     case 'ml':
-    case 'dl':
-    case 'neural-networks':
       return Brain;
     case 'data-analysis':
       return Database;
-    case 'nlp':
     case 'cv':
       return Cpu;
     case 'html':
     case 'css':
-    case 'react':
       return Layers;
-    case 'nodejs':
-      return Globe;
     case 'git':
     case 'github':
       return GitBranch;
     case 'vscode':
       return Code2;
-    case 'jupyter':
-      return Terminal;
     default:
       return Wrench;
   }
@@ -60,22 +48,25 @@ export function TechStack() {
   return (
     <section
       id="tech-stack"
-      className="scroll-mt-16 border-b border-[#242424] bg-[#0A0A0A]"
+      className="scroll-mt-20 bg-[#E6DCCB]/65 border-b border-[#0F3F2B]/15"
     >
-      <div className="max-w-[1380px] mx-auto border-x border-[#242424]">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 space-y-12">
         {/* Section Header */}
-        <div className="p-6 sm:p-10 lg:p-12 border-b border-[#242424]">
-          <div>
-            <p className="font-mono-tech text-[11px] tracking-[0.18em] uppercase text-[#A0A0A0] mb-4">
-              <span className="text-[#E50935]">02</span> / TECH STACK
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[#0F3F2B]/15 pb-8">
+          <div className="lg:col-span-8 space-y-3">
+            <p className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#0F3F2B]/65">
+              <span className="text-[#E83B2B] font-medium">02</span> · Tech Stack
             </p>
-            <h2 className="font-display text-[clamp(3.1rem,5.5vw,5.25rem)] leading-[0.9] tracking-[0.02em] text-white uppercase">
-              {portfolioData.techStack.headingLines.map((line, idx) => (
-                <span key={line} className="block">
-                  {idx === 2 ? <span className="text-[#E50935]">{line}</span> : line}
-                </span>
-              ))}
+            <h2 className="font-editorial font-semibold text-[clamp(2.6rem,4.8vw,4.4rem)] leading-[0.96] tracking-[-0.02em] text-[#0F3F2B] text-balance">
+              My Tools. My Technologies.{' '}
+              <span className="italic font-medium text-[#E83B2B]">My Learning.</span>
             </h2>
+          </div>
+
+          <div className="lg:col-span-4 lg:text-right">
+            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#0F3F2B]/60">
+              Curated Collection · {String(visibleItems.length).padStart(2, '0')} Items
+            </p>
           </div>
         </div>
 
@@ -83,7 +74,7 @@ export function TechStack() {
         <div
           role="tablist"
           aria-label="Filter technologies by category"
-          className="px-6 sm:px-10 lg:px-12 py-4 border-b border-[#242424] bg-[#050505] flex flex-wrap items-center gap-2"
+          className="flex flex-wrap items-center gap-2 sm:gap-3"
         >
           {portfolioData.techStack.categories.map((cat) => {
             const isSelected = activeCategory === cat.id;
@@ -94,10 +85,10 @@ export function TechStack() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 py-2 font-mono-tech text-[11px] tracking-[0.14em] uppercase transition-colors border whitespace-nowrap shrink-0 ${
+                className={`px-4 py-2 text-xs font-medium tracking-[0.08em] uppercase transition-colors border whitespace-nowrap shrink-0 cursor-pointer ${
                   isSelected
-                    ? 'bg-[#E50935] border-[#E50935] text-white'
-                    : 'bg-[#0A0A0A] border-[#242424] text-[#A0A0A0] hover:border-[#656565] hover:text-white'
+                    ? 'bg-[#0F3F2B] border-[#0F3F2B] text-[#EFE7DA]'
+                    : 'bg-[#EFE7DA] border-[#0F3F2B]/20 text-[#0F3F2B]/75 hover:border-[#E83B2B] hover:text-[#0F3F2B]'
                 }`}
               >
                 {cat.label}
@@ -106,57 +97,48 @@ export function TechStack() {
           })}
         </div>
 
-        {/* Hairline Grid of Technologies */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#242424]">
+        {/* Curated Editorial Typography Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#0F3F2B]/15 border border-[#0F3F2B]/15">
           {visibleItems.map((item, idx) => {
             const Icon = getTechIcon(item);
+            const indexNumber = String(idx + 1).padStart(2, '0');
             return (
               <motion.article
                 key={item.id}
                 initial={prefersReducedMotion ? false : { opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.25, delay: Math.min(idx * 0.02, 0.2) }}
-                className="group bg-[#050505] hover:bg-[#101010] p-6 flex flex-col justify-between gap-6 transition-colors min-h-[168px]"
+                transition={{ duration: 0.3, delay: Math.min(idx * 0.025, 0.2) }}
+                className="group relative bg-[#EFE7DA] hover:bg-[#F6F0E6] p-6 sm:p-7 flex flex-col justify-between gap-8 transition-colors duration-200 min-h-[190px]"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="w-9 h-9 border border-[#242424] group-hover:border-[#E50935]/70 bg-[#0A0A0A] flex items-center justify-center transition-colors">
+                {/* Top Vermillion Hover Rule */}
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 inset-x-0 h-[2px] bg-[#E83B2B] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
+                />
+
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono-tech text-[11px] tracking-[0.14em] text-[#0F3F2B]/45 group-hover:text-[#E83B2B] transition-colors tabular-nums">
+                    {indexNumber}
+                  </span>
+                  <div className="w-9 h-9 border border-[#0F3F2B]/15 group-hover:border-[#E83B2B]/50 flex items-center justify-center transition-colors">
                     <Icon
-                      className="w-4 h-4 text-[#A0A0A0] group-hover:text-[#E50935] transition-colors"
+                      className="w-4 h-4 text-[#0F3F2B]/70 group-hover:text-[#E83B2B] transition-colors"
                       aria-hidden="true"
                     />
                   </div>
-                  <span
-                    aria-hidden="true"
-                    className="w-1.5 h-1.5 bg-[#242424] group-hover:bg-[#E50935] transition-colors mt-1"
-                  />
                 </div>
 
                 <div>
-                  <p className="font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#656565] mb-1">
+                  <p className="font-mono-tech text-[10px] tracking-[0.12em] uppercase text-[#0F3F2B]/55 mb-1.5">
                     {item.categoryLabel}
                   </p>
-                  <h3 className="font-display text-2xl tracking-wide text-white uppercase">
+                  <h3 className="font-editorial text-2xl sm:text-[27px] font-semibold leading-tight text-[#0F3F2B]">
                     {item.name}
                   </h3>
-                  <p className="text-xs text-[#A0A0A0] mt-2 leading-relaxed">
+                  <p className="text-xs sm:text-[13px] text-[#0F3F2B]/75 mt-2 leading-relaxed">
                     {item.focusNote}
                   </p>
-
-                  {typeof item.proficiency === 'number' && (
-                    <div className="mt-4 pt-3 border-t border-[#242424]">
-                      <div className="flex items-center justify-between font-mono-tech text-[10px] text-[#A0A0A0] mb-1.5">
-                        <span>CONFIRMED LEVEL</span>
-                        <span className="tabular-nums">{item.proficiency}%</span>
-                      </div>
-                      <div className="h-[2px] w-full bg-[#242424]">
-                        <div
-                          className="h-full bg-[#E50935]"
-                          style={{ width: `${Math.min(100, Math.max(0, item.proficiency))}%` }}
-                        />
-                      </div>
-                    </div>
-                  )}
                 </div>
               </motion.article>
             );

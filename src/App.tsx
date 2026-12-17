@@ -55,7 +55,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white">
+    <div className="min-h-screen bg-[#EFE7DA] text-[#0F3F2B] font-sans-editorial selection:bg-[#E83B2B] selection:text-[#EFE7DA]">
       <ScrollProgress />
       <Navbar activeSection={activeSection} onNavigate={navigateToSection} />
       <main>

@@ -96,8 +96,9 @@ export const portfolioData = {
     location: 'Kokta Bypass Road, Bhopal, Madhya Pradesh, India',
     course: 'B.Tech in Computer Science Engineering (Artificial Intelligence & Machine Learning)',
     academicYear: '18 Years Old · Vision: CHAKRAVYUH',
-    /** Optional custom portrait URL; when null, hero displays the interactive AI neural visual */
-    portraitUrl: '/assets/aistudio/aaditya_ab27a9a4.jpeg' as string | null,
+    /** Primary portrait path — replace public/images/profile.jpg to update photo */
+    portraitUrl: '/images/profile.jpg' as string | null,
+    portraitFallbackUrl: '/assets/aistudio/aaditya_ab27a9a4.jpeg',
     githubUrl: 'https://github.com/aadinegi01',
     githubUsername: 'aadinegi01',
     linkedinUrl: 'https://www.linkedin.com/in/aaditya-singh-negi-7a6722451/',

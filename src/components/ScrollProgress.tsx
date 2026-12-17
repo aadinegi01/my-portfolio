@@ -13,7 +13,7 @@ export function ScrollProgress() {
       const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
       const distanceFromBottom = docHeight - scrollTop;
       setProgress(ratio);
-      setShowTopButton(scrollTop > 520 && distanceFromBottom > 160);
+      setShowTopButton(scrollTop > 520 && distanceFromBottom > 180);
     };
 
     updateScroll();
@@ -36,7 +36,7 @@ export function ScrollProgress() {
         className="fixed top-0 left-0 right-0 z-[60] h-[2px] bg-transparent pointer-events-none"
       >
         <div
-          className="h-full bg-[#E50935] origin-left transition-transform duration-100"
+          className="h-full bg-[#E83B2B] origin-left transition-transform duration-100"
           style={{ transform: `scaleX(${progress})` }}
         />
       </div>
@@ -46,9 +46,9 @@ export function ScrollProgress() {
           type="button"
           onClick={scrollToTop}
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-40 w-11 h-11 bg-[#0A0A0A] border border-[#242424] hover:border-[#E50935] text-white flex items-center justify-center transition-colors shadow-lg"
+          className="fixed bottom-6 right-6 z-40 w-11 h-11 bg-[#0F3F2B] hover:bg-[#E83B2B] text-[#EFE7DA] flex items-center justify-center transition-colors shadow-[0_10px_25px_rgba(15,63,43,0.22)] cursor-pointer"
         >
-          <ArrowUp className="w-4 h-4 text-[#E50935]" aria-hidden="true" />
+          <ArrowUp className="w-4 h-4" aria-hidden="true" />
         </button>
       )}
     </>

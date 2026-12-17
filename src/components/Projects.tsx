@@ -7,35 +7,43 @@ import {
   type UpcomingProjectSlot,
 } from '../data/portfolioData';
 
+const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
+
 function SlotVisual({ motif }: { motif: UpcomingProjectSlot['visualMotif'] }) {
   if (motif === 'neural') {
     return (
       <svg
-        viewBox="0 0 360 200"
-        className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+        viewBox="0 0 400 240"
+        className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.05]"
         aria-hidden="true"
       >
-        <rect width="360" height="200" fill="#080808" />
-        <g stroke="#242424" strokeWidth="1">
-          <line x1="0" y1="50" x2="360" y2="50" />
-          <line x1="0" y1="100" x2="360" y2="100" />
-          <line x1="0" y1="150" x2="360" y2="150" />
-          <line x1="90" y1="0" x2="90" y2="200" />
-          <line x1="180" y1="0" x2="180" y2="200" />
-          <line x1="270" y1="0" x2="270" y2="200" />
+        <rect width="400" height="240" fill="#0F3F2B" />
+        <path
+          d="M-20 190 C 90 120, 210 210, 420 90"
+          fill="none"
+          stroke="rgba(239,231,218,0.12)"
+          strokeWidth="28"
+        />
+        <g stroke="rgba(239,231,218,0.18)" strokeWidth="1">
+          <line x1="0" y1="60" x2="400" y2="60" />
+          <line x1="0" y1="120" x2="400" y2="120" />
+          <line x1="0" y1="180" x2="400" y2="180" />
+          <line x1="100" y1="0" x2="100" y2="240" />
+          <line x1="200" y1="0" x2="200" y2="240" />
+          <line x1="300" y1="0" x2="300" y2="240" />
         </g>
-        <g stroke="#E50935" strokeOpacity="0.55" strokeWidth="1.2">
-          <line x1="70" y1="60" x2="180" y2="100" />
-          <line x1="70" y1="140" x2="180" y2="100" />
-          <line x1="180" y1="100" x2="290" y2="65" />
-          <line x1="180" y1="100" x2="290" y2="135" />
+        <g stroke="#E83B2B" strokeOpacity="0.85" strokeWidth="1.8">
+          <line x1="85" y1="74" x2="200" y2="120" />
+          <line x1="85" y1="166" x2="200" y2="120" />
+          <line x1="200" y1="120" x2="315" y2="82" />
+          <line x1="200" y1="120" x2="315" y2="158" />
         </g>
-        <circle cx="70" cy="60" r="5" fill="#FFFFFF" />
-        <circle cx="70" cy="140" r="5" fill="#A0A0A0" />
-        <circle cx="180" cy="100" r="22" fill="rgba(229,9,53,0.14)" stroke="#E50935" />
-        <circle cx="180" cy="100" r="6" fill="#E50935" />
-        <circle cx="290" cy="65" r="5" fill="#FFFFFF" />
-        <circle cx="290" cy="135" r="5" fill="#A0A0A0" />
+        <circle cx="85" cy="74" r="6" fill="#EFE7DA" />
+        <circle cx="85" cy="166" r="6" fill="#EFE7DA" fillOpacity="0.65" />
+        <circle cx="200" cy="120" r="28" fill="rgba(232,59,43,0.16)" stroke="#E83B2B" strokeWidth="1.2" />
+        <circle cx="200" cy="120" r="8" fill="#E83B2B" />
+        <circle cx="315" cy="82" r="6" fill="#EFE7DA" />
+        <circle cx="315" cy="158" r="6" fill="#EFE7DA" fillOpacity="0.65" />
       </svg>
     );
   }
@@ -43,34 +51,34 @@ function SlotVisual({ motif }: { motif: UpcomingProjectSlot['visualMotif'] }) {
   if (motif === 'interface') {
     return (
       <svg
-        viewBox="0 0 360 200"
-        className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+        viewBox="0 0 400 240"
+        className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.05]"
         aria-hidden="true"
       >
-        <rect width="360" height="200" fill="#080808" />
-        <rect x="44" y="34" width="272" height="132" fill="none" stroke="#242424" strokeWidth="1" />
-        <line x1="44" y1="60" x2="316" y2="60" stroke="#242424" strokeWidth="1" />
-        <rect x="58" y="44" width="6" height="6" fill="#E50935" />
-        <rect x="70" y="44" width="6" height="6" fill="#656565" />
-        <rect x="82" y="44" width="6" height="6" fill="#242424" />
-        <rect x="64" y="78" width="110" height="68" fill="#101010" stroke="#242424" />
-        <rect x="188" y="78" width="108" height="28" fill="none" stroke="#E50935" strokeOpacity="0.65" />
-        <rect x="188" y="118" width="108" height="28" fill="none" stroke="#242424" />
+        <rect width="400" height="240" fill="#0F3F2B" />
+        <rect x="46" y="38" width="308" height="164" fill="#09291c" stroke="rgba(239,231,218,0.22)" strokeWidth="1" />
+        <line x1="46" y1="70" x2="354" y2="70" stroke="rgba(239,231,218,0.18)" strokeWidth="1" />
+        <rect x="64" y="51" width="7" height="7" fill="#E83B2B" />
+        <rect x="78" y="51" width="7" height="7" fill="rgba(239,231,218,0.5)" />
+        <rect x="92" y="51" width="7" height="7" fill="rgba(239,231,218,0.2)" />
+        <rect x="68" y="92" width="128" height="86" fill="#EFE7DA" fillOpacity="0.08" stroke="rgba(239,231,218,0.2)" />
+        <rect x="212" y="92" width="120" height="36" fill="none" stroke="#E83B2B" strokeWidth="1.5" />
+        <rect x="212" y="142" width="120" height="36" fill="none" stroke="rgba(239,231,218,0.25)" />
       </svg>
     );
   }
 
   return (
     <svg
-      viewBox="0 0 360 200"
-      className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+      viewBox="0 0 400 240"
+      className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.05]"
       aria-hidden="true"
     >
-      <rect width="360" height="200" fill="#080808" />
-      <circle cx="180" cy="100" r="64" fill="none" stroke="#242424" strokeDasharray="4 4" />
-      <circle cx="180" cy="100" r="42" fill="none" stroke="#E50935" strokeOpacity="0.6" />
-      <polygon points="180,46 226,126 134,126" fill="none" stroke="#FFFFFF" strokeOpacity="0.35" />
-      <rect x="176" y="96" width="8" height="8" fill="#E50935" />
+      <rect width="400" height="240" fill="#0F3F2B" />
+      <circle cx="200" cy="120" r="76" fill="none" stroke="rgba(239,231,218,0.18)" strokeDasharray="5 5" />
+      <circle cx="200" cy="120" r="48" fill="none" stroke="#E83B2B" strokeOpacity="0.78" strokeWidth="1.5" />
+      <polygon points="200,56 256,154 144,154" fill="none" stroke="rgba(239,231,218,0.5)" strokeWidth="1.2" />
+      <rect x="195" y="115" width="10" height="10" fill="#E83B2B" />
     </svg>
   );
 }
@@ -92,162 +100,206 @@ export function Projects() {
   }, []);
 
   const hasRealProjects = portfolioData.projects.realProjects.length > 0;
+  const upcomingSlots = portfolioData.projects.upcomingSlots;
 
   return (
     <section
       id="projects"
-      className="scroll-mt-16 border-b border-[#242424] bg-[#0A0A0A]"
+      className="scroll-mt-20 bg-[#EFE7DA] border-b border-[#0F3F2B]/15"
     >
-      <div className="max-w-[1380px] mx-auto border-x border-[#242424]">
-        {/* Section Header with Oversized 04 */}
-        <div className="p-6 sm:p-10 lg:p-12 border-b border-[#242424] grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          <div className="lg:col-span-8">
-            <p className="font-mono-tech text-[11px] tracking-[0.18em] uppercase text-[#A0A0A0] mb-4">
-              <span className="text-[#E50935]">04</span> / SELECTED WORK
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 space-y-12">
+        {/* Section Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[#0F3F2B]/15 pb-8">
+          <div className="lg:col-span-8 space-y-3">
+            <p className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#0F3F2B]/65">
+              <span className="text-[#E83B2B] font-medium">04</span> · Selected Work
             </p>
-            <h2 className="font-display text-[clamp(3.1rem,5.5vw,5.25rem)] leading-[0.9] tracking-[0.02em] text-white uppercase">
-              {portfolioData.projects.headingLines.map((line, idx) => (
-                <span key={line} className="block">
-                  {idx === 1 ? <span className="text-[#E50935]">{line}</span> : line}
-                </span>
-              ))}
+            <h2 className="font-editorial font-semibold text-[clamp(2.6rem,4.8vw,4.4rem)] leading-[0.96] tracking-[-0.02em] text-[#0F3F2B] text-balance">
+              Ideas in Progress.{' '}
+              <span className="italic font-medium text-[#E83B2B]">
+                Projects Coming Soon.
+              </span>
             </h2>
           </div>
 
-          <div className="lg:col-span-4 flex items-end justify-between lg:justify-end gap-6">
-            <span
-              aria-hidden="true"
-              className="font-display text-[6rem] sm:text-[7.5rem] leading-none text-[#101010] select-none [-webkit-text-stroke:1px_#242424]"
-            >
-              04
-            </span>
-          </div>
-        </div>
-
-        {/* Under Development Editorial Strip */}
-        <div className="px-6 sm:px-10 lg:px-12 py-8 border-b border-[#242424] bg-[#050505] flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <p className="font-display text-2xl sm:text-3xl tracking-wide text-white uppercase">
+          <div className="lg:col-span-4 space-y-1 lg:text-right">
+            <p className="text-sm font-semibold text-[#0F3F2B]">
               {portfolioData.projects.bannerTitle}
             </p>
-            <p className="text-sm text-[#A0A0A0] mt-1">
+            <p className="text-xs sm:text-sm text-[#0F3F2B]/75">
               {portfolioData.projects.bannerDescription}
             </p>
           </div>
-          <div className="flex items-center gap-3 font-mono-tech text-[11px] tracking-[0.16em] uppercase text-[#E50935] shrink-0">
-            <span className="w-2 h-2 bg-[#E50935]" aria-hidden="true" />
-            <span>COMING SOON</span>
-          </div>
         </div>
 
-        {/* Real Projects (if populated in portfolioData.ts) */}
+        {/* Real Projects (When populated in portfolioData.ts) */}
         {hasRealProjects ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#242424]">
-            {portfolioData.projects.realProjects.map((project) => (
-              <article
-                key={project.id}
-                className="group bg-[#050505] hover:bg-[#101010] p-6 sm:p-8 flex flex-col justify-between gap-6 transition-colors"
-              >
-                <div>
-                  <div className="flex items-center justify-between font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#A0A0A0] mb-4">
-                    <span>
-                      {project.index} · {project.category}
-                    </span>
-                    <span className="w-1.5 h-1.5 bg-[#E50935]" aria-hidden="true" />
-                  </div>
-
-                  {project.image && (
-                    <div className="aspect-[16/10] border border-[#242424] overflow-hidden mb-5 bg-[#0A0A0A]">
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                  )}
-
-                  <h3 className="font-display text-3xl tracking-wide text-white uppercase">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-[#A0A0A0] mt-2 leading-relaxed">
-                    {project.summary}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-[#242424] flex items-center justify-between gap-4">
-                  <span className="font-mono-tech text-[10px] tracking-[0.12em] text-[#656565] uppercase truncate">
-                    {project.techStack.join(' · ')}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] tracking-[0.14em] uppercase text-white hover:text-[#E50935] transition-colors shrink-0"
-                  >
-                    DETAILS
-                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          /* Three Coming Soon Architectural Slots */
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-[#242424]">
-            {portfolioData.projects.upcomingSlots.map((slot, idx) => (
+          <div className="space-y-10">
+            {portfolioData.projects.realProjects.map((project, idx) => (
               <motion.article
-                key={slot.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                key={project.id}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.4, delay: idx * 0.06 }}
-                className="group bg-[#050505] hover:bg-[#101010] p-6 sm:p-8 flex flex-col justify-between gap-6 transition-colors"
+                transition={{ duration: 0.55, delay: idx * 0.06, ease: EASE_EDITORIAL }}
+                className="group grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border border-[#0F3F2B]/15 bg-[#F6F0E6] p-6 sm:p-8 transition-colors hover:border-[#0F3F2B]/35"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-5">
-                    <span className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-white">
-                      <span className="text-[#E50935]">{slot.index}</span> — {slot.category}
-                    </span>
-
-                    <div aria-hidden="true" className="flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 bg-[#E50935]" />
-                      <span className="w-1.5 h-1.5 bg-[#242424]" />
-                      <span className="w-1.5 h-1.5 bg-[#242424]" />
-                    </div>
-                  </div>
-
-                  {/* Abstract Technical Stage with Hover Zoom */}
-                  <div className="aspect-[16/9] border border-[#242424] overflow-hidden mb-6 bg-[#080808] relative">
-                    <SlotVisual motif={slot.visualMotif} />
-                    <div className="absolute bottom-3 left-3 bg-[#050505]/90 border border-[#242424] px-2.5 py-1 font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#E50935]">
-                      STATUS: {slot.status}
-                    </div>
-                  </div>
-
-                  <h3 className="font-display text-2xl sm:text-3xl tracking-wide text-white uppercase">
-                    {slot.headline}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#A0A0A0] mt-2 leading-relaxed">
-                    {slot.plannedFocus}
-                  </p>
-                </div>
-
-                <div className="pt-5 border-t border-[#242424] flex items-center justify-between gap-4">
-                  <span className="font-mono-tech text-[10px] tracking-[0.12em] uppercase text-[#656565] truncate">
-                    {slot.intendedStack.join(' · ')}
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={() => setSelectedSlot(slot)}
-                    className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] tracking-[0.14em] uppercase text-white hover:text-[#FF244F] transition-colors shrink-0"
+                {project.image && (
+                  <div
+                    className={`lg:col-span-6 aspect-[16/10] overflow-hidden bg-[#0F3F2B] ${
+                      idx % 2 === 1 ? 'lg:order-2' : ''
+                    }`}
                   >
-                    VIEW BRIEF
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#E50935]" aria-hidden="true" />
-                  </button>
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                )}
+
+                <div className={`${project.image ? 'lg:col-span-6' : 'lg:col-span-12'} space-y-5`}>
+                  <div className="flex items-center gap-3 font-mono-tech text-[11px] tracking-[0.16em] uppercase text-[#0F3F2B]/65">
+                    <span className="text-[#E83B2B] font-semibold">{project.index}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{project.category}</span>
+                  </div>
+
+                  <h3 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#0F3F2B]">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-[#0F3F2B]/80 leading-relaxed">
+                    {project.summary}
+                  </p>
+
+                  <div className="pt-4 border-t border-[#0F3F2B]/15 flex flex-wrap items-center justify-between gap-4">
+                    <span className="font-mono-tech text-[11px] text-[#0F3F2B]/65">
+                      {project.techStack.join(' · ')}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.1em] uppercase text-[#0F3F2B] hover:text-[#E83B2B] transition-colors cursor-pointer"
+                    >
+                      <span>Explore Case Study</span>
+                      <ArrowUpRight className="w-4 h-4 text-[#E83B2B]" aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
               </motion.article>
             ))}
+          </div>
+        ) : (
+          /* Asymmetric Editorial Case-Study Layout for Coming Soon Slots */
+          <div className="space-y-8">
+            {/* Lead Featured Slot (01) — Full-width Editorial Spread */}
+            {upcomingSlots[0] && (
+              <motion.article
+                key={upcomingSlots[0].id}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.6, ease: EASE_EDITORIAL }}
+                className="group grid grid-cols-1 lg:grid-cols-12 border border-[#0F3F2B]/18 bg-[#F6F0E6] overflow-hidden"
+              >
+                <div className="lg:col-span-6 aspect-[16/10] lg:aspect-auto overflow-hidden bg-[#0F3F2B]">
+                  <SlotVisual motif={upcomingSlots[0].visualMotif} />
+                </div>
+
+                <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px] tracking-[0.16em] uppercase text-[#0F3F2B]/70">
+                      <span className="text-[#E83B2B] font-semibold">
+                        {upcomingSlots[0].index}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{upcomingSlots[0].category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="text-[#E83B2B]">{upcomingSlots[0].status}</span>
+                    </div>
+
+                    <h3 className="font-editorial text-3xl sm:text-4xl font-semibold leading-[1.08] text-[#0F3F2B]">
+                      {upcomingSlots[0].headline}
+                    </h3>
+
+                    <p className="text-sm sm:text-base text-[#0F3F2B]/80 leading-relaxed">
+                      {upcomingSlots[0].plannedFocus}
+                    </p>
+                  </div>
+
+                  <div className="pt-5 border-t border-[#0F3F2B]/15 flex flex-wrap items-center justify-between gap-4">
+                    <span className="font-mono-tech text-[11px] text-[#0F3F2B]/65">
+                      {upcomingSlots[0].intendedStack.join(' · ')}
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedSlot(upcomingSlots[0])}
+                      className="inline-flex items-center gap-2 bg-[#0F3F2B] hover:bg-[#E83B2B] text-[#EFE7DA] px-5 py-2.5 text-xs font-semibold tracking-[0.1em] uppercase transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <span>VIEW BRIEF</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </motion.article>
+            )}
+
+            {/* Secondary Asymmetric Pair (02 & 03) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              {upcomingSlots.slice(1).map((slot, idx) => (
+                <motion.article
+                  key={slot.id}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE_EDITORIAL }}
+                  className={`group border border-[#0F3F2B]/18 bg-[#F6F0E6] flex flex-col justify-between overflow-hidden ${
+                    idx === 0 ? 'lg:col-span-7' : 'lg:col-span-5'
+                  }`}
+                >
+                  <div>
+                    <div className="aspect-[16/9] overflow-hidden bg-[#0F3F2B]">
+                      <SlotVisual motif={slot.visualMotif} />
+                    </div>
+
+                    <div className="p-6 sm:p-8 space-y-3">
+                      <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[10.5px] tracking-[0.16em] uppercase text-[#0F3F2B]/70">
+                        <span className="text-[#E83B2B] font-semibold">{slot.index}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{slot.category}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-[#E83B2B]">{slot.status}</span>
+                      </div>
+
+                      <h3 className="font-editorial text-2xl sm:text-3xl font-semibold leading-tight text-[#0F3F2B]">
+                        {slot.headline}
+                      </h3>
+
+                      <p className="text-sm text-[#0F3F2B]/80 leading-relaxed">
+                        {slot.plannedFocus}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t border-[#0F3F2B]/15 flex items-center justify-between gap-4">
+                    <span className="font-mono-tech text-[11px] text-[#0F3F2B]/65 truncate">
+                      {slot.intendedStack.join(' · ')}
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedSlot(slot)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.1em] uppercase text-[#0F3F2B] hover:text-[#E83B2B] transition-colors shrink-0 cursor-pointer"
+                    >
+                      <span>VIEW BRIEF</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#E83B2B]" aria-hidden="true" />
+                    </button>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
           </div>
         )}
       </div>
@@ -258,21 +310,21 @@ export function Projects() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="slot-modal-title"
-          className="fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[70] bg-[#09291c]/75 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setSelectedSlot(null)}
         >
           <div
-            className="w-full max-w-xl bg-[#050505] border border-[#242424] p-6 sm:p-8 space-y-6"
+            className="w-full max-w-xl bg-[#EFE7DA] border border-[#0F3F2B]/25 p-6 sm:p-8 space-y-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#242424] pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#0F3F2B]/15 pb-4">
               <div>
-                <p className="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-[#E50935]">
-                  {selectedSlot.index} — {selectedSlot.category} · {selectedSlot.status}
+                <p className="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-[#E83B2B]">
+                  {selectedSlot.index} · {selectedSlot.category} · {selectedSlot.status}
                 </p>
                 <h3
                   id="slot-modal-title"
-                  className="font-display text-3xl sm:text-4xl tracking-wide text-white uppercase mt-2"
+                  className="font-editorial text-3xl sm:text-4xl font-semibold text-[#0F3F2B] mt-2"
                 >
                   {selectedSlot.headline}
                 </h3>
@@ -281,26 +333,26 @@ export function Projects() {
                 type="button"
                 onClick={() => setSelectedSlot(null)}
                 aria-label="Close project brief"
-                className="w-9 h-9 border border-[#242424] hover:border-[#E50935] text-white flex items-center justify-center shrink-0"
+                className="w-9 h-9 border border-[#0F3F2B]/25 hover:border-[#E83B2B] text-[#0F3F2B] hover:text-[#E83B2B] flex items-center justify-center shrink-0 cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
-            <p className="text-sm text-[#A0A0A0] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#0F3F2B]/85 leading-relaxed">
               {selectedSlot.plannedFocus}
             </p>
 
-            <div className="border border-[#242424] bg-[#0A0A0A] p-4 space-y-2">
-              <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#656565]">
-                PLANNED FOCUS STACK
+            <div className="border border-[#0F3F2B]/15 bg-[#F6F0E6] p-4 space-y-1.5">
+              <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#0F3F2B]/55">
+                Planned Focus Stack
               </p>
-              <p className="font-mono-tech text-xs text-white">
+              <p className="font-mono-tech text-xs text-[#0F3F2B]">
                 {selectedSlot.intendedStack.join(' · ')}
               </p>
             </div>
 
-            <p className="font-mono-tech text-[11px] text-[#656565] leading-relaxed">
+            <p className="text-xs text-[#0F3F2B]/65 leading-relaxed">
               No placeholder repositories or fabricated demos are shown here. Real project documentation, problem statements, and links will be published once development is complete.
             </p>
 
@@ -308,36 +360,36 @@ export function Projects() {
               <button
                 type="button"
                 onClick={() => setSelectedSlot(null)}
-                className="bg-[#E50935] hover:bg-[#FF244F] text-white font-mono-tech text-[11px] tracking-[0.14em] uppercase px-5 py-2.5 transition-colors"
+                className="bg-[#0F3F2B] hover:bg-[#E83B2B] text-[#EFE7DA] text-xs font-semibold tracking-[0.12em] uppercase px-6 py-2.5 transition-colors cursor-pointer"
               >
-                CLOSE
+                Close
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Real Project Detail Modal (Ready for future projects in portfolioData.ts) */}
+      {/* Real Project Detail Modal */}
       {selectedProject && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
-          className="fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[70] bg-[#09291c]/75 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="w-full max-w-2xl bg-[#050505] border border-[#242424] p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-2xl bg-[#EFE7DA] border border-[#0F3F2B]/25 p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#242424] pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#0F3F2B]/15 pb-4">
               <div>
-                <p className="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-[#E50935]">
+                <p className="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-[#E83B2B]">
                   {selectedProject.index} · {selectedProject.category}
                 </p>
                 <h3
                   id="project-modal-title"
-                  className="font-display text-3xl sm:text-4xl tracking-wide text-white uppercase mt-2"
+                  className="font-editorial text-3xl sm:text-4xl font-semibold text-[#0F3F2B] mt-2"
                 >
                   {selectedProject.title}
                 </h3>
@@ -346,14 +398,14 @@ export function Projects() {
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project details"
-                className="w-9 h-9 border border-[#242424] hover:border-[#E50935] text-white flex items-center justify-center shrink-0"
+                className="w-9 h-9 border border-[#0F3F2B]/25 hover:border-[#E83B2B] text-[#0F3F2B] hover:text-[#E83B2B] flex items-center justify-center shrink-0 cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
             {selectedProject.image && (
-              <div className="aspect-video border border-[#242424] overflow-hidden bg-[#0A0A0A]">
+              <div className="aspect-video border border-[#0F3F2B]/15 overflow-hidden bg-[#0F3F2B]">
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
@@ -365,42 +417,42 @@ export function Projects() {
 
             <div className="space-y-4">
               <div>
-                <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#656565]">
-                  PROBLEM STATEMENT
+                <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#0F3F2B]/55">
+                  Problem Statement
                 </p>
-                <p className="text-sm text-[#A0A0A0] mt-1 leading-relaxed">
+                <p className="text-sm text-[#0F3F2B]/85 mt-1 leading-relaxed">
                   {selectedProject.problemStatement}
                 </p>
               </div>
               <div>
-                <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#656565]">
-                  SOLUTION &amp; ARCHITECTURE
+                <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#0F3F2B]/55">
+                  Solution &amp; Architecture
                 </p>
-                <p className="text-sm text-[#A0A0A0] mt-1 leading-relaxed">
+                <p className="text-sm text-[#0F3F2B]/85 mt-1 leading-relaxed">
                   {selectedProject.solution}
                 </p>
               </div>
               <div>
-                <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#656565]">
-                  TECHNOLOGY STACK
+                <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#0F3F2B]/55">
+                  Technology Stack
                 </p>
-                <p className="font-mono-tech text-xs text-white mt-1">
+                <p className="font-mono-tech text-xs text-[#0F3F2B] mt-1">
                   {selectedProject.techStack.join(' · ')}
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#242424]">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#0F3F2B]/15">
               <div className="flex flex-wrap items-center gap-3">
                 {selectedProject.githubUrl && (
                   <a
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-[#242424] hover:border-[#E50935] px-4 py-2 font-mono-tech text-[11px] uppercase text-white"
+                    className="inline-flex items-center gap-2 border border-[#0F3F2B]/25 hover:border-[#E83B2B] px-4 py-2 text-xs font-semibold uppercase text-[#0F3F2B]"
                   >
                     <Github className="w-3.5 h-3.5" aria-hidden="true" />
-                    GITHUB
+                    GitHub
                   </a>
                 )}
                 {selectedProject.liveDemoUrl && (
@@ -408,10 +460,10 @@ export function Projects() {
                     href={selectedProject.liveDemoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#E50935] hover:bg-[#FF244F] px-4 py-2 font-mono-tech text-[11px] uppercase text-white"
+                    className="inline-flex items-center gap-2 bg-[#0F3F2B] hover:bg-[#E83B2B] px-4 py-2 text-xs font-semibold uppercase text-[#EFE7DA]"
                   >
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                    LIVE DEMO
+                    Live Demo
                   </a>
                 )}
               </div>
@@ -419,9 +471,9 @@ export function Projects() {
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
-                className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#A0A0A0] hover:text-white"
+                className="text-xs font-semibold tracking-[0.12em] uppercase text-[#0F3F2B]/70 hover:text-[#E83B2B] cursor-pointer"
               >
-                CLOSE
+                Close
               </button>
             </div>
           </div>

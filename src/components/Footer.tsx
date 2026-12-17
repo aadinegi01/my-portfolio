@@ -9,10 +9,10 @@ export function Footer({ onNavigate }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   const footerLinks = [
-    { id: 'home', label: 'HOME', href: '#home' },
-    { id: 'about', label: 'ABOUT', href: '#about' },
-    { id: 'projects', label: 'PROJECTS', href: '#projects' },
-    { id: 'contact', label: 'CONTACT', href: '#contact' },
+    { id: 'home', label: 'Home', href: '#home' },
+    { id: 'about', label: 'About', href: '#about' },
+    { id: 'projects', label: 'Projects', href: '#projects' },
+    { id: 'contact', label: 'Contact', href: '#contact' },
   ];
 
   const scrollToTop = () => {
@@ -20,9 +20,9 @@ export function Footer({ onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="bg-[#050505]">
-      <div className="max-w-[1380px] mx-auto border-x border-[#242424]">
-        <div className="p-6 sm:p-10 lg:p-12 border-b border-[#242424] flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+    <footer className="bg-[#0F3F2B] text-[#EFE7DA]">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="py-14 border-b border-[#EFE7DA]/15 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div>
             <a
               href="#home"
@@ -30,11 +30,12 @@ export function Footer({ onNavigate }: FooterProps) {
                 e.preventDefault();
                 onNavigate('home');
               }}
-              className="font-display text-4xl sm:text-5xl tracking-[0.06em] text-white hover:text-[#E50935] transition-colors"
+              className="font-editorial text-4xl sm:text-5xl font-semibold tracking-[-0.02em] text-[#EFE7DA] hover:text-[#E83B2B] transition-colors"
             >
-              {portfolioData.brand.wordmark}
+              {portfolioData.brand.wordmark.replace('.DEV', '')}
+              <span className="text-[#E83B2B]">.</span>dev
             </a>
-            <p className="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-[#A0A0A0] mt-2">
+            <p className="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-[#EFE7DA]/70 mt-2">
               {portfolioData.brand.tagline}
             </p>
           </div>
@@ -48,7 +49,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   e.preventDefault();
                   onNavigate(link.id);
                 }}
-                className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#A0A0A0] hover:text-white transition-colors"
+                className="text-xs font-medium tracking-[0.12em] uppercase text-[#EFE7DA]/75 hover:text-[#EFE7DA] transition-colors"
               >
                 {link.label}
               </a>
@@ -60,39 +61,39 @@ export function Footer({ onNavigate }: FooterProps) {
               href={portfolioData.profile.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#A0A0A0] hover:text-[#E50935] transition-colors"
+              className="text-xs font-medium tracking-[0.12em] uppercase text-[#EFE7DA]/75 hover:text-[#E83B2B] transition-colors"
             >
-              GITHUB
+              GitHub
             </a>
             <a
               href={portfolioData.profile.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#A0A0A0] hover:text-[#E50935] transition-colors"
+              className="text-xs font-medium tracking-[0.12em] uppercase text-[#EFE7DA]/75 hover:text-[#E83B2B] transition-colors"
             >
-              LINKEDIN
+              LinkedIn
             </a>
             <a
               href={`mailto:${portfolioData.profile.email}`}
-              className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#A0A0A0] hover:text-[#E50935] transition-colors"
+              className="text-xs font-medium tracking-[0.12em] uppercase text-[#EFE7DA]/75 hover:text-[#E83B2B] transition-colors"
             >
-              EMAIL
+              Email
             </a>
           </div>
         </div>
 
-        <div className="px-6 sm:px-10 lg:px-12 py-5 flex flex-wrap items-center justify-between gap-4">
-          <p className="font-mono-tech text-[11px] tracking-[0.12em] uppercase text-[#656565]">
+        <div className="py-6 flex flex-wrap items-center justify-between gap-4">
+          <p className="font-mono-tech text-[11px] tracking-[0.12em] uppercase text-[#EFE7DA]/60">
             © {currentYear} {portfolioData.profile.fullName.toUpperCase()} · ALL RIGHTS RESERVED
           </p>
 
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#A0A0A0] hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#EFE7DA]/75 hover:text-[#EFE7DA] transition-colors cursor-pointer"
           >
-            <span>BACK TO TOP</span>
-            <ArrowUp className="w-3.5 h-3.5 text-[#E50935]" aria-hidden="true" />
+            <span>Back to Top</span>
+            <ArrowUp className="w-3.5 h-3.5 text-[#E83B2B]" aria-hidden="true" />
           </button>
         </div>
       </div>

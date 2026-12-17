@@ -1,15 +1,6 @@
-import {
-  ArrowUpRight,
-  Compass,
-  Cpu,
-  Home,
-  Layers,
-  Mail,
-  Sparkles,
-  User,
-  type LucideIcon,
-} from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { portfolioData } from '../data/portfolioData';
 
 interface NavbarProps {
@@ -17,125 +8,169 @@ interface NavbarProps {
   onNavigate: (sectionId: string) => void;
 }
 
-const NAV_ICON_MAP: Record<string, LucideIcon> = {
-  home: Home,
-  about: User,
-  'tech-stack': Cpu,
-  projects: Layers,
-  'ai-ml': Sparkles,
-  journey: Compass,
-  contact: Mail,
-};
-
-const NAV_SHORT_LABEL: Record<string, string> = {
-  home: 'Home',
-  about: 'About',
-  'tech-stack': 'Skills',
-  projects: 'Projects',
-  'ai-ml': 'AI/ML',
-  journey: 'Journey',
-  contact: 'Contact',
-};
+const HEADER_LINKS = [
+  { id: 'about', label: 'About', href: '#about' },
+  { id: 'tech-stack', label: 'Skills', href: '#tech-stack' },
+  { id: 'ai-ml', label: 'AI & ML', href: '#ai-ml' },
+  { id: 'projects', label: 'Projects', href: '#projects' },
+  { id: 'journey', label: 'Journey', href: '#journey' },
+] as const;
 
 export function Navbar({ activeSection, onNavigate }: NavbarProps) {
   const prefersReducedMotion = useReducedMotion();
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleLinkClick = (sectionId: string) => {
+    setMobileOpen(false);
+    onNavigate(sectionId);
+  };
 
   return (
-    <header className="fixed top-3.5 inset-x-0 z-50 pointer-events-none px-3 sm:px-6">
-      <div className="max-w-[1380px] mx-auto flex items-center justify-center lg:justify-between gap-3">
-        {/* Left "My Portfolio" Wordmark (Desktop) */}
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-[#EFE7DA]/92 backdrop-blur-md border-b border-[#0F3F2B]/14 shadow-[0_6px_28px_rgba(15,63,43,0.06)]'
+          : 'bg-[#EFE7DA]/70 backdrop-blur-sm border-b border-[#0F3F2B]/8'
+      }`}
+    >
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-[72px] flex items-center justify-between gap-8">
+        {/* Zone 1: Brand Wordmark */}
         <a
           href="#home"
           onClick={(e) => {
             e.preventDefault();
-            onNavigate('home');
+            handleLinkClick('home');
           }}
-          className="pointer-events-auto hidden lg:inline-flex items-center h-11 px-1 text-white hover:opacity-85 transition-opacity whitespace-nowrap shrink-0"
+          className="font-editorial text-2xl sm:text-[26px] font-semibold tracking-[-0.02em] text-[#0F3F2B] hover:text-[#E83B2B] transition-colors whitespace-nowrap shrink-0"
         >
-          <span className="text-[20px] font-semibold tracking-[-0.02em] leading-none text-white">
-            My Portfolio
-          </span>
+          {portfolioData.brand.wordmark.replace('.DEV', '')}
+          <span className="text-[#E83B2B]">.</span>dev
         </a>
 
-        {/* Center Translucent Frosted-Filter Navigation Dock */}
+        {/* Zone 2: Clean Single-Line Editorial Navigation Links */}
         <nav
           aria-label="Primary navigation"
-          className="pointer-events-auto max-w-full inline-flex items-center gap-0.5 sm:gap-1 p-1.5 rounded-full bg-[#0C0C10]/58 backdrop-blur-2xl backdrop-saturate-150 border border-white/[0.18] shadow-[0_16px_44px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.20)]"
+          className="hidden md:flex items-center gap-7 lg:gap-9"
         >
-          {portfolioData.navigation.map((item) => {
+          {HEADER_LINKS.map((item) => {
             const isActive = activeSection === item.id;
-            const Icon = NAV_ICON_MAP[item.id] ?? Home;
-            const shortLabel = NAV_SHORT_LABEL[item.id] ?? item.label;
-
             return (
               <a
                 key={item.id}
                 href={item.href}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate(item.id);
+                  handleLinkClick(item.id);
                 }}
-                aria-label={item.label}
                 aria-current={isActive ? 'page' : undefined}
-                title={item.label}
-                className={`group relative inline-flex items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E50935] ${
+                className={`group relative py-1.5 text-[13px] font-medium tracking-[0.04em] transition-colors whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'px-3 sm:px-4 h-9 sm:h-10 text-white'
-                    : 'w-8 h-9 sm:w-10 sm:h-10 text-white/75 hover:text-white hover:bg-white/[0.12]'
+                    ? 'text-[#0F3F2B]'
+                    : 'text-[#0F3F2B]/65 hover:text-[#0F3F2B]'
                 }`}
               >
-                {isActive && (
+                <span>{item.label}</span>
+                {isActive ? (
                   <motion.span
-                    layoutId={prefersReducedMotion ? undefined : 'navActiveFilterPill'}
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0 }
-                        : { type: 'spring', stiffness: 420, damping: 32 }
-                    }
+                    layoutId={prefersReducedMotion ? undefined : 'editorialNavUnderline'}
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-full bg-[#E50935] shadow-[0_6px_22px_rgba(229,9,53,0.55),inset_0_1px_0_rgba(255,255,255,0.28)]"
+                    className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#E83B2B]"
                   />
-                )}
-
-                <span className="relative z-10 inline-flex items-center gap-1.5 sm:gap-2">
-                  <Icon
-                    className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"
-                    strokeWidth={isActive ? 2.25 : 1.9}
-                    aria-hidden="true"
-                  />
-                  {isActive && (
-                    <span className="font-mono-tech text-[10px] sm:text-[11px] font-semibold tracking-[0.12em] uppercase whitespace-nowrap">
-                      {shortLabel}
-                    </span>
-                  )}
-                </span>
-
-                {!isActive && (
+                ) : (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none hidden md:block absolute top-full mt-2.5 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-full bg-[#0A0A0A]/85 backdrop-blur-md border border-white/15 font-mono-tech text-[9.5px] tracking-[0.14em] uppercase text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg"
-                  >
-                    {item.label}
-                  </span>
+                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#E83B2B] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-200"
+                  />
                 )}
               </a>
             );
           })}
         </nav>
 
-        {/* Right Translucent Red Action Button (Desktop, Rectangular) */}
-        <a
-          href="#contact"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('contact');
-          }}
-          className="pointer-events-auto hidden lg:inline-flex items-center justify-center gap-2 h-11 px-5 rounded-none bg-[#E50935]/85 hover:bg-[#E50935] backdrop-blur-xl border border-white/20 text-white font-mono-tech text-[10.5px] font-medium tracking-[0.14em] uppercase shadow-[0_12px_32px_rgba(229,9,53,0.38),inset_0_1px_0_rgba(255,255,255,0.22)] transition-colors whitespace-nowrap shrink-0"
-        >
-          <span>TALK TO ME</span>
-          <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-        </a>
+        {/* Zone 3: Primary CTA + Mobile Drawer Trigger */}
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => handleLinkClick('contact')}
+            className="hidden sm:inline-flex items-center justify-center gap-2 bg-[#0F3F2B] hover:bg-[#E83B2B] text-[#EFE7DA] px-5 py-2.5 text-[12px] font-semibold tracking-[0.08em] uppercase transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <span>Let&apos;s Connect</span>
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 border border-[#0F3F2B]/25 text-[#0F3F2B] hover:border-[#E83B2B] hover:text-[#E83B2B] transition-colors cursor-pointer"
+          >
+            {mobileOpen ? (
+              <X className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
+
+      {/* Responsive Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.nav
+            aria-label="Mobile navigation"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden border-t border-[#0F3F2B]/15 bg-[#EFE7DA] px-5 py-6 space-y-2 shadow-lg"
+          >
+            {[
+              { id: 'home', label: 'Home' },
+              ...HEADER_LINKS,
+              { id: 'milestones', label: 'Hackathons & Milestones' },
+              { id: 'contact', label: 'Contact' },
+            ].map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLinkClick(item.id);
+                  }}
+                  className={`flex items-center justify-between py-2.5 border-b border-[#0F3F2B]/10 text-sm font-medium transition-colors ${
+                    isActive ? 'text-[#E83B2B]' : 'text-[#0F3F2B]'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#E83B2B]" aria-hidden="true" />
+                </a>
+              );
+            })}
+            <div className="pt-3">
+              <button
+                type="button"
+                onClick={() => handleLinkClick('contact')}
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#0F3F2B] hover:bg-[#E83B2B] text-[#EFE7DA] px-5 py-3 text-xs font-semibold tracking-[0.1em] uppercase transition-colors"
+              >
+                <span>Let&apos;s Connect</span>
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
