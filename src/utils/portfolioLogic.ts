@@ -107,3 +107,20 @@ export function getActiveSectionFromOffsets(
 
   return current;
 }
+
+export type CharacterFlightPhase =
+  | 'seated'
+  | 'leaping'
+  | 'gliding'
+  | 'looping'
+  | 'landed';
+
+export function getCharacterFlightPhase(scrollProgress: number): CharacterFlightPhase {
+  const clamped = Math.max(0, Math.min(1, scrollProgress));
+  if (clamped < 0.03) return 'seated';
+  if (clamped < 0.14) return 'leaping';
+  if (clamped < 0.64) return 'gliding';
+  if (clamped < 0.89) return 'looping';
+  return 'landed';
+}
+

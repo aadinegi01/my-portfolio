@@ -5,6 +5,7 @@ import {
   filterTechStack,
   formatMilestoneDisplay,
   getActiveSectionFromOffsets,
+  getCharacterFlightPhase,
   validateContactForm,
 } from './portfolioLogic';
 import { portfolioData } from '../data/portfolioData';
@@ -108,4 +109,12 @@ test('verified hackathon participation and certificate counts match portfolio re
     portfolioData.milestones.hackathons[0].certificateUrl,
     '/assets/aistudio/certificate_Aaditya_Singh_Negi_CERT-2026-0006_a98b169e.pdf',
   );
+});
+
+test('getCharacterFlightPhase maps normalized scroll offsets to motion states', () => {
+  assert.equal(getCharacterFlightPhase(0), 'seated');
+  assert.equal(getCharacterFlightPhase(0.08), 'leaping');
+  assert.equal(getCharacterFlightPhase(0.42), 'gliding');
+  assert.equal(getCharacterFlightPhase(0.75), 'looping');
+  assert.equal(getCharacterFlightPhase(0.96), 'landed');
 });

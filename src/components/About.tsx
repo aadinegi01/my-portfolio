@@ -1,18 +1,19 @@
 import { useState } from 'react';
-import { GraduationCap } from 'lucide-react';
+import { Code2, GraduationCap, Sparkles, Terminal } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { portfolioData } from '../data/portfolioData';
+import { FloatingCloudPuff } from './SkyAtmosphere';
 
-const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 export function About() {
   const prefersReducedMotion = useReducedMotion();
-  const [imgSrc, setImgSrc] = useState<string>(
+  const [imgSrc, setImgSrc] = useState(
     portfolioData.profile.portraitUrl || portfolioData.profile.portraitFallbackUrl,
   );
-  const [imgFailed, setImgFailed] = useState(false);
+  const [portraitFailed, setPortraitFailed] = useState(false);
 
-  const handleImgError = () => {
+  const handleImageError = () => {
     if (
       portfolioData.profile.portraitFallbackUrl &&
       imgSrc !== portfolioData.profile.portraitFallbackUrl
@@ -20,309 +21,220 @@ export function About() {
       setImgSrc(portfolioData.profile.portraitFallbackUrl);
       return;
     }
-    setImgFailed(true);
+    setPortraitFailed(true);
   };
 
   return (
     <section
       id="about"
-      className="scroll-mt-20 bg-[#EFE7DA] border-b border-[#0F3F2B]/15"
+      className="scroll-mt-24 relative bg-[#EFE7DA] py-18 sm:py-24 overflow-hidden"
     >
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 space-y-16 sm:space-y-24">
-        {/* Chapter Header + Asymmetric Editorial Spread */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          {/* Left Sticky Editorial Intro + Secondary Portrait Frame */}
+      {/* Subtle Ambient Cloud Puffs */}
+      <FloatingCloudPuff
+        variant="day"
+        className="absolute top-12 left-[-80px] w-[320px] opacity-75 animate-cloud-slow"
+      />
+      <FloatingCloudPuff
+        variant="day"
+        className="absolute bottom-24 right-[-70px] w-[340px] opacity-70 animate-cloud-reverse"
+      />
+
+      <div className="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12 space-y-14">
+        {/* Centered Prototype Opening Beat */}
+        <div className="relative max-w-3xl mx-auto text-center py-6">
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.6, ease: EASE_EDITORIAL }}
-            className="lg:col-span-5 space-y-8 lg:sticky lg:top-24"
+            aria-hidden="true"
+            animate={prefersReducedMotion ? undefined : { y: [0, -8, 0], rotate: [-8, -4, -8] }}
+            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+            className="hidden sm:flex absolute -left-8 lg:-left-20 bottom-6 w-12 h-12 rounded-2xl bg-[#0F3F2B] text-[#EFE7DA] items-center justify-center shadow-[0_14px_28px_rgba(15,63,43,0.18)] border border-[#EFE7DA]/15"
           >
-            <div className="space-y-4">
-              <p className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#0F3F2B]/65">
-                <span className="text-[#E83B2B] font-medium">01</span> · About Me
-              </p>
-              <h2 className="font-editorial font-semibold text-[clamp(2.6rem,4.5vw,4.15rem)] leading-[0.98] tracking-[-0.02em] text-[#0F3F2B] text-balance">
-                Think Beyond Limits.{' '}
-                <span className="italic font-medium text-[#0F3F2B]/85">
-                  All-in-One AI Engineer.
-                </span>{' '}
-                <span className="text-[#E83B2B] block mt-1">Vision: CHAKRAVYUH.</span>
-              </h2>
-            </div>
-
-            {/* Editorial Pull-Quote */}
-            <blockquote className="pt-5 border-t border-[#0F3F2B]/15 space-y-2">
-              <p className="font-editorial italic text-2xl sm:text-[26px] leading-[1.3] text-[#0F3F2B]">
-                &ldquo;{portfolioData.about.mindset.closingStatement}&rdquo;
-              </p>
-              <footer className="font-mono-tech text-[10.5px] tracking-[0.14em] uppercase text-[#0F3F2B]/60">
-                {portfolioData.profile.fullName} · {portfolioData.profile.age} Years Old
-              </footer>
-            </blockquote>
-
-            {/* Secondary Editorial Portrait Composition */}
-            <div className="relative max-w-[300px] pt-2">
-              <div
-                aria-hidden="true"
-                className="absolute -bottom-3 -right-3 w-full h-full border border-[#E83B2B]/55 pointer-events-none"
-              />
-              <div className="relative aspect-[5/4] overflow-hidden bg-[#0F3F2B] border border-[#0F3F2B]/15">
-                {!imgFailed ? (
-                  <img
-                    src={imgSrc}
-                    alt={`${portfolioData.profile.fullName} editorial portrait`}
-                    onError={handleImgError}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-[51%_22%] transition-transform duration-700 hover:scale-[1.03]"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-[#EFE7DA] font-editorial italic text-3xl">
-                    Aaditya Singh Negi
-                  </div>
-                )}
-              </div>
-            </div>
+            <Code2 className="w-5 h-5 text-[#E83B2B]" />
           </motion.div>
 
-          {/* Right Narrative Biography & Structured Personal Details */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
-            transition={{ duration: 0.65, delay: 0.08, ease: EASE_EDITORIAL }}
-            className="lg:col-span-7 space-y-10"
+            aria-hidden="true"
+            animate={prefersReducedMotion ? undefined : { y: [0, 8, 0], rotate: [8, 4, 8] }}
+            transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+            className="hidden sm:flex absolute -right-6 lg:-right-16 top-16 w-12 h-12 rounded-2xl bg-[#EFE7DA] text-[#0F3F2B] items-center justify-center shadow-[0_14px_28px_rgba(15,63,43,0.12)] border border-[#0F3F2B]/15"
           >
-            <div className="space-y-5">
-              {portfolioData.about.paragraphs.map((paragraph, idx) => (
+            <Terminal className="w-5 h-5 text-[#0F3F2B]" />
+          </motion.div>
+
+          <p className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#E83B2B] font-semibold mb-4">
+            About Me · {portfolioData.profile.age} Years Old
+          </p>
+
+          <h2 className="font-display font-extrabold text-[clamp(2.5rem,5.5vw,4.4rem)] leading-[0.98] tracking-[-0.035em] text-[#0F3F2B] text-balance">
+            Think beyond limits.
+            <span className="block text-[#0F3F2B]/75">All-in-One AI Engineer.</span>
+          </h2>
+
+          <p className="mt-7 text-base sm:text-[18px] leading-[1.7] text-[#0F3F2B]/85 max-w-2xl mx-auto">
+            {portfolioData.about.paragraphs[0]}
+          </p>
+        </div>
+
+        {/* Editorial Biography + Real Portrait + Structured Dossier */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left: Real Portrait Frame & Quote */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: EASE_OUT }}
+            className="lg:col-span-5 space-y-6"
+          >
+            <div className="bg-[#EFE7DA] p-3.5 rounded-3xl border border-[#0F3F2B]/15 shadow-[0_18px_45px_rgba(15,63,43,0.1)]">
+              <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-[#0F3F2B] relative">
+                {!portraitFailed ? (
+                  <img
+                    src={imgSrc}
+                    alt={`${portfolioData.profile.fullName} portrait`}
+                    onError={handleImageError}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-[51%_22%]"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-[#0F3F2B] text-[#EFE7DA] font-display text-4xl font-bold">
+                    ASN
+                  </div>
+                )}
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F3F2B]/95 via-[#0F3F2B]/65 to-transparent px-5 pt-12 pb-4 flex items-end justify-between text-[#EFE7DA]">
+                  <div>
+                    <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#EFE7DA]/75">
+                      B.Tech CSE · AI &amp; ML
+                    </p>
+                    <p className="font-display text-lg font-semibold mt-0.5">
+                      {portfolioData.profile.fullName}
+                    </p>
+                  </div>
+                  <span className="font-mono-tech text-[11px] font-semibold text-[#E83B2B] bg-[#EFE7DA] px-2.5 py-0.5 rounded-full">
+                    AGE {portfolioData.profile.age}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <blockquote className="bg-[#0F3F2B]/[0.04] rounded-2xl border border-[#0F3F2B]/15 p-6 shadow-[0_10px_28px_rgba(15,63,43,0.05)]">
+              <p className="font-display text-xl font-semibold text-[#0F3F2B] leading-snug">
+                “{portfolioData.about.mindset.closingStatement}”
+              </p>
+              <footer className="mt-3 font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#0F3F2B]/65">
+                {portfolioData.profile.fullName} · {portfolioData.profile.academicYear}
+              </footer>
+            </blockquote>
+          </motion.div>
+
+          {/* Right: Complete Biography, Focus & Key Facts */}
+          <div className="lg:col-span-7 space-y-8">
+            <div className="bg-[#0F3F2B]/[0.03] rounded-3xl border border-[#0F3F2B]/15 p-7 sm:p-9 shadow-[0_14px_40px_rgba(15,63,43,0.06)] space-y-5">
+              {portfolioData.about.paragraphs.slice(1).map((paragraph, index) => (
                 <p
-                  key={paragraph}
-                  className={
-                    idx === 0
-                      ? 'font-editorial text-2xl sm:text-[27px] leading-[1.38] text-[#0F3F2B] font-medium'
-                      : 'text-[15px] sm:text-base leading-[1.78] text-[#0F3F2B]/80 max-w-2xl'
-                  }
+                  key={index}
+                  className="text-[15px] sm:text-base leading-[1.78] text-[#0F3F2B]/85"
                 >
                   {paragraph}
                 </p>
               ))}
-            </div>
 
-            {/* Clean Unboxed Focus Areas */}
-            <div className="pt-6 border-t border-[#0F3F2B]/15 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium tracking-[0.06em] uppercase text-[#0F3F2B]/75">
-              <span className="font-mono-tech text-[#E83B2B] font-semibold">Focus</span>
-              {portfolioData.about.interests.map((interest) => (
-                <span key={interest} className="inline-flex items-center gap-3">
-                  <span aria-hidden="true" className="text-[#0F3F2B]/35">
-                    ·
-                  </span>
-                  <span>{interest}</span>
+              <div className="pt-4 border-t border-[#0F3F2B]/12 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-[#0F3F2B]/75">
+                <span className="font-mono-tech uppercase tracking-[0.14em] text-[#E83B2B] font-semibold">
+                  Focus:
                 </span>
-              ))}
+                {portfolioData.about.interests.map((interest, idx) => (
+                  <span key={interest} className="inline-flex items-center gap-2">
+                    {idx > 0 && <span aria-hidden="true" className="text-[#E83B2B]">·</span>}
+                    <span>{interest}</span>
+                  </span>
+                ))}
+              </div>
             </div>
 
-            {/* Structured Profile Details (Hairline Editorial Grid) */}
-            <div className="border-t border-[#0F3F2B]/15 pt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
-              <div>
-                <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#0F3F2B]/55">
-                  Full Name
+            {/* Structured Profile Details */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="bg-[#0F3F2B]/[0.04] rounded-2xl border border-[#0F3F2B]/15 p-5">
+                <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#0F3F2B]/65">
+                  Education
                 </p>
-                <p className="text-sm font-semibold text-[#0F3F2B] mt-1">
-                  {portfolioData.profile.fullName}
-                </p>
+                <div className="flex items-start gap-2.5 mt-2">
+                  <GraduationCap className="w-4 h-4 text-[#E83B2B] shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <p className="font-display font-semibold text-sm text-[#0F3F2B]">
+                      {portfolioData.profile.institution}
+                    </p>
+                    <p className="text-xs text-[#0F3F2B]/75 mt-1">{portfolioData.profile.course}</p>
+                  </div>
+                </div>
               </div>
-              <div>
-                <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#0F3F2B]/55">
-                  Identity
+
+              <div className="bg-[#0F3F2B]/[0.04] rounded-2xl border border-[#0F3F2B]/15 p-5">
+                <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#0F3F2B]/65">
+                  Location &amp; Contact
                 </p>
-                <p className="text-sm text-[#0F3F2B]/80 mt-1">
-                  Aspiring AI Engineer · Future Entrepreneur ({portfolioData.profile.age} yrs)
-                </p>
-              </div>
-              <div>
-                <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#0F3F2B]/55">
-                  Location
-                </p>
-                <p className="text-sm text-[#0F3F2B]/80 mt-1">
+                <p className="font-medium text-sm text-[#0F3F2B] mt-2">
                   {portfolioData.profile.location}
-                </p>
-              </div>
-              <div>
-                <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#0F3F2B]/55">
-                  Future Company Vision
-                </p>
-                <p className="text-sm font-semibold text-[#0F3F2B] mt-1">
-                  CHAKRAVYUH · Next-Gen AI Solutions
-                </p>
-              </div>
-              <div>
-                <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#0F3F2B]/55">
-                  Email
                 </p>
                 <a
                   href={`mailto:${portfolioData.profile.email}`}
-                  className="text-sm text-[#0F3F2B] hover:text-[#E83B2B] transition-colors mt-1 inline-block break-all underline underline-offset-4 decoration-[#0F3F2B]/25 hover:decoration-[#E83B2B]"
+                  className="inline-block mt-1.5 text-xs font-medium text-[#0F3F2B] hover:text-[#E83B2B] underline underline-offset-4 transition-colors"
                 >
                   {portfolioData.profile.email}
                 </a>
               </div>
-              <div>
-                <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#0F3F2B]/55">
-                  Profiles &amp; Projects
-                </p>
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1 text-sm">
-                  <a
-                    href={portfolioData.profile.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#0F3F2B] hover:text-[#E83B2B] transition-colors underline underline-offset-4 decoration-[#0F3F2B]/25 hover:decoration-[#E83B2B]"
-                  >
-                    GitHub (@{portfolioData.profile.githubUsername})
-                  </a>
-                  <span className="text-[#0F3F2B]/40" aria-hidden="true">
-                    ·
-                  </span>
-                  <a
-                    href={portfolioData.profile.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#0F3F2B] hover:text-[#E83B2B] transition-colors underline underline-offset-4 decoration-[#0F3F2B]/25 hover:decoration-[#E83B2B]"
-                  >
-                    LinkedIn
-                  </a>
-                  <span className="text-[#0F3F2B]/40" aria-hidden="true">
-                    ·
-                  </span>
-                  <span className="text-[#0F3F2B]/70">Projects: Coming Soon</span>
-                </div>
-              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Bottle-Green Editorial Feature Band: BEYOND ENGINEERING — CHAKRAVYUH */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.65, ease: EASE_EDITORIAL }}
-          className="bg-[#0F3F2B] text-[#EFE7DA] p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start"
-        >
-          <div className="lg:col-span-5 space-y-4">
-            <p className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#E83B2B]">
-              {portfolioData.about.beyondEngineering.title}
-            </p>
-            <h3 className="font-editorial text-4xl sm:text-5xl lg:text-6xl leading-[0.95] font-semibold tracking-[-0.02em] text-[#EFE7DA]">
-              CHAKRAVYUH
-            </h3>
-            <p className="font-editorial italic text-xl text-[#EFE7DA]/80 pt-2">
+        {/* Beyond Engineering — CHAKRAVYUH Vision Spread + My Mindset */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="lg:col-span-6 bg-[#0F3F2B] text-[#EFE7DA] rounded-3xl p-8 sm:p-10 flex flex-col justify-between shadow-[0_20px_50px_rgba(15,63,43,0.18)]">
+            <div className="space-y-4">
+              <div className="inline-flex items-center gap-2 font-mono-tech text-[10.5px] tracking-[0.18em] uppercase text-[#E83B2B]">
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{portfolioData.about.beyondEngineering.title}</span>
+              </div>
+              <h3 className="font-display font-bold text-3xl sm:text-4xl tracking-tight text-[#EFE7DA]">
+                CHAKRAVYUH
+              </h3>
+              <div className="space-y-3 pt-2 text-sm sm:text-[15px] leading-relaxed text-[#EFE7DA]/85">
+                {portfolioData.about.beyondEngineering.paragraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
+            </div>
+            <p className="mt-6 pt-5 border-t border-[#EFE7DA]/15 text-xs text-[#EFE7DA]/70">
               {portfolioData.about.mindset.closingSubtext}
             </p>
           </div>
 
-          <div className="lg:col-span-7 space-y-4 border-t lg:border-t-0 lg:border-l border-[#EFE7DA]/15 pt-6 lg:pt-0 lg:pl-10">
-            {portfolioData.about.beyondEngineering.paragraphs.map((paragraph, idx) => (
-              <p
-                key={paragraph}
-                className={
-                  idx === 0
-                    ? 'text-base sm:text-lg leading-[1.7] text-[#EFE7DA] font-medium'
-                    : 'text-sm sm:text-[15px] leading-[1.75] text-[#EFE7DA]/80'
-                }
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Bottom Asymmetric Split: MY MINDSET + EDUCATION */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          {/* MY MINDSET */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.6, ease: EASE_EDITORIAL }}
-            className="lg:col-span-7 space-y-6"
-          >
-            <div className="flex items-baseline justify-between border-b border-[#0F3F2B]/15 pb-4">
-              <h3 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#0F3F2B]">
+          <div className="lg:col-span-6 bg-[#0F3F2B]/[0.04] rounded-3xl border border-[#0F3F2B]/15 p-8 sm:p-10 shadow-[0_14px_40px_rgba(15,63,43,0.06)]">
+            <div className="flex items-center justify-between pb-4 border-b border-[#0F3F2B]/12">
+              <h3 className="font-display font-bold text-2xl text-[#0F3F2B]">
                 My Mindset
               </h3>
-              <span className="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-[#E83B2B]">
+              <span className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#0F3F2B]/65">
                 05 Principles
               </span>
             </div>
 
-            <ul className="divide-y divide-[#0F3F2B]/12">
+            <ol className="divide-y divide-[#0F3F2B]/12 mt-2">
               {portfolioData.about.mindset.items.map((item) => (
-                <li
-                  key={item.index}
-                  className="py-4 sm:py-5 grid grid-cols-12 gap-4 items-baseline group"
-                >
-                  <span className="col-span-2 sm:col-span-1 font-mono-tech text-xs text-[#E83B2B] font-medium tabular-nums">
+                <li key={item.index} className="py-4 flex items-start gap-4">
+                  <span className="font-mono-tech text-xs font-semibold text-[#E83B2B] pt-0.5 tabular-nums">
                     {item.index}
                   </span>
-                  <div className="col-span-10 sm:col-span-11 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
-                    <p className="sm:col-span-5 text-sm font-semibold text-[#0F3F2B] group-hover:text-[#E83B2B] transition-colors">
+                  <div>
+                    <p className="font-display font-semibold text-base text-[#0F3F2B]">
                       {item.title}
                     </p>
-                    <p className="sm:col-span-7 text-sm text-[#0F3F2B]/75 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#0F3F2B]/75 mt-0.5 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
                 </li>
               ))}
-            </ul>
-          </motion.div>
-
-          {/* EDUCATION */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: EASE_EDITORIAL }}
-            className="lg:col-span-5 bg-[#F6F0E6] border border-[#0F3F2B]/15 p-7 sm:p-9 space-y-6"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="font-mono-tech text-[10.5px] tracking-[0.18em] uppercase text-[#E83B2B] mb-2">
-                  Education
-                </p>
-                <h3 className="font-editorial text-2xl sm:text-3xl font-semibold leading-[1.15] text-[#0F3F2B]">
-                  {portfolioData.profile.institution}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#0F3F2B]/70 mt-2">
-                  {portfolioData.profile.location}
-                </p>
-              </div>
-              <div className="w-10 h-10 border border-[#0F3F2B]/20 flex items-center justify-center shrink-0 text-[#0F3F2B]">
-                <GraduationCap className="w-5 h-5 text-[#E83B2B]" aria-hidden="true" />
-              </div>
-            </div>
-
-            <div className="border-t border-[#0F3F2B]/15 pt-5 space-y-4">
-              <div>
-                <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#0F3F2B]/55">
-                  Degree &amp; Specialization
-                </p>
-                <p className="text-sm font-medium text-[#0F3F2B] mt-1 leading-relaxed">
-                  {portfolioData.profile.course}
-                </p>
-              </div>
-
-              <div>
-                <p className="font-mono-tech text-[10px] tracking-[0.16em] uppercase text-[#0F3F2B]/55">
-                  Identity &amp; Mission
-                </p>
-                <p className="text-sm text-[#0F3F2B]/80 mt-1">
-                  {portfolioData.profile.academicYear}
-                </p>
-              </div>
-            </div>
-          </motion.div>
+            </ol>
+          </div>
         </div>
       </div>
     </section>

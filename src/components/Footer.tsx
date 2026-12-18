@@ -1,4 +1,3 @@
-import { ArrowUp } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 interface FooterProps {
@@ -6,95 +5,92 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigate }: FooterProps) {
-  const currentYear = new Date().getFullYear();
-
-  const footerLinks = [
-    { id: 'home', label: 'Home', href: '#home' },
-    { id: 'about', label: 'About', href: '#about' },
-    { id: 'projects', label: 'Projects', href: '#projects' },
-    { id: 'contact', label: 'Contact', href: '#contact' },
-  ];
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <footer className="bg-[#0F3F2B] text-[#EFE7DA]">
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="py-14 border-b border-[#EFE7DA]/15 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+    <footer className="bg-[#0F3F2B] text-[#EFE7DA]/80 border-t border-[#EFE7DA]/12">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 py-8">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 text-xs font-mono-tech pb-6 border-b border-[#EFE7DA]/12">
           <div>
+            <p className="text-[10px] uppercase tracking-[0.14em] text-[#EFE7DA]/55">Email</p>
+            <a
+              href={`mailto:${portfolioData.profile.email}`}
+              className="mt-1 inline-block text-[#EFE7DA] hover:text-[#E83B2B] transition-colors break-all"
+            >
+              {portfolioData.profile.email}
+            </a>
+          </div>
+
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.14em] text-[#EFE7DA]/55">GitHub</p>
+            <a
+              href={portfolioData.profile.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-block text-[#EFE7DA] hover:text-[#E83B2B] transition-colors"
+            >
+              @{portfolioData.profile.githubUsername} ↗
+            </a>
+          </div>
+
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.14em] text-[#EFE7DA]/55">LinkedIn</p>
+            <a
+              href={portfolioData.profile.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-block text-[#EFE7DA] hover:text-[#E83B2B] transition-colors"
+            >
+              {portfolioData.profile.fullName} ↗
+            </a>
+          </div>
+
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.14em] text-[#EFE7DA]/55">Location</p>
+            <p className="mt-1 text-[#EFE7DA]/85">Bhopal, India</p>
+          </div>
+        </div>
+
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono-tech text-[#EFE7DA]/65">
+          <p>© 2026 {portfolioData.profile.fullName.toUpperCase()} · VISION: CHAKRAVYUH</p>
+
+          <div className="flex items-center gap-6">
             <a
               href="#home"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('home');
               }}
-              className="font-editorial text-4xl sm:text-5xl font-semibold tracking-[-0.02em] text-[#EFE7DA] hover:text-[#E83B2B] transition-colors"
+              className="hover:text-[#E83B2B] transition-colors"
             >
-              {portfolioData.brand.wordmark.replace('.DEV', '')}
-              <span className="text-[#E83B2B]">.</span>dev
+              Home
             </a>
-            <p className="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-[#EFE7DA]/70 mt-2">
-              {portfolioData.brand.tagline}
-            </p>
+            <a
+              href="#about"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('about');
+              }}
+              className="hover:text-[#E83B2B] transition-colors"
+            >
+              About
+            </a>
+            <a
+              href="#projects"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('projects');
+              }}
+              className="hover:text-[#E83B2B] transition-colors"
+            >
+              Projects
+            </a>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="text-[#EFE7DA] hover:text-[#E83B2B] transition-colors cursor-pointer"
+            >
+              Back to Top ↑
+            </button>
           </div>
-
-          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6">
-            {footerLinks.map((link) => (
-              <a
-                key={link.id}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(link.id);
-                }}
-                className="text-xs font-medium tracking-[0.12em] uppercase text-[#EFE7DA]/75 hover:text-[#EFE7DA] transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex flex-wrap items-center gap-6">
-            <a
-              href={portfolioData.profile.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-medium tracking-[0.12em] uppercase text-[#EFE7DA]/75 hover:text-[#E83B2B] transition-colors"
-            >
-              GitHub
-            </a>
-            <a
-              href={portfolioData.profile.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-medium tracking-[0.12em] uppercase text-[#EFE7DA]/75 hover:text-[#E83B2B] transition-colors"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={`mailto:${portfolioData.profile.email}`}
-              className="text-xs font-medium tracking-[0.12em] uppercase text-[#EFE7DA]/75 hover:text-[#E83B2B] transition-colors"
-            >
-              Email
-            </a>
-          </div>
-        </div>
-
-        <div className="py-6 flex flex-wrap items-center justify-between gap-4">
-          <p className="font-mono-tech text-[11px] tracking-[0.12em] uppercase text-[#EFE7DA]/60">
-            © {currentYear} {portfolioData.profile.fullName.toUpperCase()} · ALL RIGHTS RESERVED
-          </p>
-
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="inline-flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#EFE7DA]/75 hover:text-[#EFE7DA] transition-colors cursor-pointer"
-          >
-            <span>Back to Top</span>
-            <ArrowUp className="w-3.5 h-3.5 text-[#E83B2B]" aria-hidden="true" />
-          </button>
         </div>
       </div>
     </footer>

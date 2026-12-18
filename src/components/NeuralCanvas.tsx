@@ -92,9 +92,9 @@ export function NeuralCanvas() {
           if (dist < maxDist) {
             const alpha = (1 - dist / maxDist) * 0.45;
             if (node.isAccent || other.isAccent) {
-              ctx.strokeStyle = `rgba(229, 9, 53, ${alpha * 0.65})`;
+              ctx.strokeStyle = `rgba(232, 59, 43, ${alpha * 0.65})`;
             } else {
-              ctx.strokeStyle = `rgba(160, 160, 160, ${alpha * 0.35})`;
+              ctx.strokeStyle = `rgba(239, 231, 218, ${alpha * 0.35})`;
             }
             ctx.lineWidth = 0.85;
             ctx.beginPath();
@@ -107,8 +107,8 @@ export function NeuralCanvas() {
 
       for (const node of nodes) {
         ctx.fillStyle = node.isAccent
-          ? 'rgba(229, 9, 53, 0.9)'
-          : 'rgba(255, 255, 255, 0.55)';
+          ? 'rgba(232, 59, 43, 0.9)'
+          : 'rgba(239, 231, 218, 0.55)';
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
         ctx.fill();

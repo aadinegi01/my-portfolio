@@ -1,94 +1,126 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import {
-  Brain,
-  Code2,
-  Cpu,
-  Database,
-  FileCode2,
-  GitBranch,
-  Layers,
-  Wrench,
-} from 'lucide-react';
-import { portfolioData, type TechCategoryId, type TechItem } from '../data/portfolioData';
+import { portfolioData, type TechCategoryId } from '../data/portfolioData';
 import { filterTechStack } from '../utils/portfolioLogic';
 
-function getTechIcon(item: TechItem) {
-  switch (item.id) {
+function TechMark({ id }: { id: string }): ReactNode {
+  switch (id) {
     case 'python':
+      return (
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M12 3c-2.8 0-4.5 1.1-4.5 3.2V8h5v1H6.5C4.5 9 3 10.6 3 12.8s1.2 4 3.2 4H8v-2.2c0-1.9 1.4-3.3 3.4-3.3h4.2c1.6 0 2.9-1.2 2.9-2.8V6.2C18.5 4.1 15.8 3 12 3Z" />
+          <circle cx="9.8" cy="5.8" r="0.8" fill="currentColor" />
+        </svg>
+      );
     case 'c-lang':
+      return <span className="font-mono-tech text-xs font-bold">C</span>;
     case 'cpp':
-      return FileCode2;
+      return <span className="font-mono-tech text-xs font-bold">C++</span>;
     case 'ai':
+      return (
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <circle cx="12" cy="12" r="2.8" />
+          <circle cx="5.5" cy="7" r="1.5" />
+          <circle cx="18.5" cy="7" r="1.5" />
+          <circle cx="5.5" cy="17" r="1.5" />
+          <circle cx="18.5" cy="17" r="1.5" />
+          <path d="M7 8l3 2.5M17 8l-3 2.5M7 16l3-2.5M17 16l-3-2.5" />
+        </svg>
+      );
     case 'ml':
-      return Brain;
+      return (
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M4 17l5-5 4 3 7-8" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="20" cy="7" r="1.6" fill="currentColor" />
+        </svg>
+      );
     case 'data-analysis':
-      return Database;
+      return (
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M5 19V11M10 19V7M15 19v-5M20 19V5" strokeLinecap="round" />
+        </svg>
+      );
     case 'cv':
-      return Cpu;
+      return (
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M2.5 12s3.5-5.5 9.5-5.5S21.5 12 21.5 12s-3.5 5.5-9.5 5.5S2.5 12 2.5 12Z" />
+          <circle cx="12" cy="12" r="2.5" />
+        </svg>
+      );
     case 'html':
+      return <span className="font-mono-tech text-[11px] font-bold">&lt;/&gt;</span>;
     case 'css':
-      return Layers;
+      return <span className="font-mono-tech text-[11px] font-bold">#{}</span>;
     case 'git':
+      return (
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <circle cx="7" cy="6" r="2" />
+          <circle cx="7" cy="18" r="2" />
+          <circle cx="17" cy="10" r="2" />
+          <path d="M7 8v8M9 6h4a4 4 0 0 1 4 4" />
+        </svg>
+      );
     case 'github':
-      return GitBranch;
-    case 'vscode':
-      return Code2;
+      return (
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M9 19c-4 1.2-4-2-6-2.5m12 4.5v-3.5c0-1 .3-1.8 1-2.2 3-.3 6-1.5 6-6.5A5 5 0 0 0 20.5 5.5 4.6 4.6 0 0 0 20 2s-1.2-.4-3.8 1.5a13.3 13.3 0 0 0-7.4 0C6.2 1.6 5 2 5 2a4.6 4.6 0 0 0-.5 3.5A5 5 0 0 0 3 9c0 5 3 6.2 6 6.5.6.4.9 1.2.9 2.2V21" />
+        </svg>
+      );
     default:
-      return Wrench;
+      return (
+        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="m16 4 4 4-4 12-12-8L16 4Z" strokeLinejoin="round" />
+        </svg>
+      );
   }
 }
 
 export function TechStack() {
-  const [activeCategory, setActiveCategory] = useState<TechCategoryId>('all');
   const prefersReducedMotion = useReducedMotion();
-
-  const visibleItems = filterTechStack(portfolioData.techStack.items, activeCategory);
+  const [selectedCategory, setSelectedCategory] = useState<TechCategoryId>('all');
+  const filteredItems = filterTechStack(portfolioData.techStack.items, selectedCategory);
 
   return (
     <section
       id="tech-stack"
-      className="scroll-mt-20 bg-[#E6DCCB]/65 border-b border-[#0F3F2B]/15"
+      className="scroll-mt-24 bg-[#EFE7DA] py-20 sm:py-28 border-t border-[#0F3F2B]/10"
     >
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-24 space-y-12">
-        {/* Section Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[#0F3F2B]/15 pb-8">
-          <div className="lg:col-span-8 space-y-3">
-            <p className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#0F3F2B]/65">
-              <span className="text-[#E83B2B] font-medium">02</span> · Tech Stack
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-3">
+            <p className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#E83B2B] font-semibold">
+              02 · Tech Stack
             </p>
-            <h2 className="font-editorial font-semibold text-[clamp(2.6rem,4.8vw,4.4rem)] leading-[0.96] tracking-[-0.02em] text-[#0F3F2B] text-balance">
-              My Tools. My Technologies.{' '}
-              <span className="italic font-medium text-[#E83B2B]">My Learning.</span>
+            <h2 className="font-display font-extrabold text-[clamp(2.2rem,4.8vw,3.8rem)] leading-[0.98] tracking-[-0.03em] text-[#0F3F2B] text-balance">
+              My tools. My technologies.
             </h2>
           </div>
 
-          <div className="lg:col-span-4 lg:text-right">
-            <p className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#0F3F2B]/60">
-              Curated Collection · {String(visibleItems.length).padStart(2, '0')} Items
-            </p>
-          </div>
+          <p className="font-mono-tech text-xs text-[#0F3F2B]/65 tracking-wide">
+            Curated Stack · {filteredItems.length} Items
+          </p>
         </div>
 
-        {/* Category Filter Tabs */}
+        {/* Category Filter Segmented Control */}
         <div
           role="tablist"
           aria-label="Filter technologies by category"
-          className="flex flex-wrap items-center gap-2 sm:gap-3"
+          className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-[#0F3F2B]/[0.05] border border-[#0F3F2B]/15 shadow-[0_6px_20px_rgba(15,63,43,0.05)]"
         >
           {portfolioData.techStack.categories.map((cat) => {
-            const isSelected = activeCategory === cat.id;
+            const isActive = selectedCategory === cat.id;
             return (
               <button
                 key={cat.id}
-                type="button"
                 role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 py-2 text-xs font-medium tracking-[0.08em] uppercase transition-colors border whitespace-nowrap shrink-0 cursor-pointer ${
-                  isSelected
-                    ? 'bg-[#0F3F2B] border-[#0F3F2B] text-[#EFE7DA]'
-                    : 'bg-[#EFE7DA] border-[#0F3F2B]/20 text-[#0F3F2B]/75 hover:border-[#E83B2B] hover:text-[#0F3F2B]'
+                type="button"
+                aria-selected={isActive}
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  isActive
+                    ? 'bg-[#0F3F2B] text-[#EFE7DA] shadow-sm'
+                    : 'text-[#0F3F2B]/75 hover:text-[#E83B2B] hover:bg-[#0F3F2B]/6'
                 }`}
               >
                 {cat.label}
@@ -97,52 +129,39 @@ export function TechStack() {
           })}
         </div>
 
-        {/* Curated Editorial Typography Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#0F3F2B]/15 border border-[#0F3F2B]/15">
-          {visibleItems.map((item, idx) => {
-            const Icon = getTechIcon(item);
-            const indexNumber = String(idx + 1).padStart(2, '0');
-            return (
-              <motion.article
-                key={item.id}
-                initial={prefersReducedMotion ? false : { opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.3, delay: Math.min(idx * 0.025, 0.2) }}
-                className="group relative bg-[#EFE7DA] hover:bg-[#F6F0E6] p-6 sm:p-7 flex flex-col justify-between gap-8 transition-colors duration-200 min-h-[190px]"
-              >
-                {/* Top Vermillion Hover Rule */}
-                <span
-                  aria-hidden="true"
-                  className="absolute top-0 inset-x-0 h-[2px] bg-[#E83B2B] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
-                />
-
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono-tech text-[11px] tracking-[0.14em] text-[#0F3F2B]/45 group-hover:text-[#E83B2B] transition-colors tabular-nums">
-                    {indexNumber}
-                  </span>
-                  <div className="w-9 h-9 border border-[#0F3F2B]/15 group-hover:border-[#E83B2B]/50 flex items-center justify-center transition-colors">
-                    <Icon
-                      className="w-4 h-4 text-[#0F3F2B]/70 group-hover:text-[#E83B2B] transition-colors"
-                      aria-hidden="true"
-                    />
-                  </div>
+        {/* Crisp Bone Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {filteredItems.map((item, idx) => (
+            <motion.article
+              key={item.id}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.35, delay: Math.min(idx * 0.03, 0.2) }}
+              className="group bg-[#EFE7DA] hover:bg-[#0F3F2B]/[0.03] rounded-2xl border border-[#0F3F2B]/15 hover:border-[#E83B2B] p-6 shadow-[0_8px_24px_rgba(15,63,43,0.05)] hover:shadow-[0_16px_36px_rgba(15,63,43,0.1)] transition-all duration-200 flex flex-col justify-between gap-4"
+            >
+              <div className="flex items-center justify-between">
+                <div className="w-10 h-10 rounded-xl bg-[#0F3F2B]/[0.07] group-hover:bg-[#E83B2B] text-[#0F3F2B] group-hover:text-[#EFE7DA] flex items-center justify-center transition-colors">
+                  <TechMark id={item.id} />
                 </div>
+                <span className="font-mono-tech text-[11px] text-[#0F3F2B]/45 group-hover:text-[#E83B2B] tabular-nums transition-colors">
+                  {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
+                </span>
+              </div>
 
-                <div>
-                  <p className="font-mono-tech text-[10px] tracking-[0.12em] uppercase text-[#0F3F2B]/55 mb-1.5">
-                    {item.categoryLabel}
-                  </p>
-                  <h3 className="font-editorial text-2xl sm:text-[27px] font-semibold leading-tight text-[#0F3F2B]">
-                    {item.name}
-                  </h3>
-                  <p className="text-xs sm:text-[13px] text-[#0F3F2B]/75 mt-2 leading-relaxed">
-                    {item.focusNote}
-                  </p>
-                </div>
-              </motion.article>
-            );
-          })}
+              <div>
+                <p className="font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#0F3F2B]/60">
+                  {item.categoryLabel}
+                </p>
+                <h3 className="font-display font-bold text-lg text-[#0F3F2B] mt-1">
+                  {item.name}
+                </h3>
+                <p className="text-sm text-[#0F3F2B]/75 leading-relaxed mt-1.5">
+                  {item.focusNote}
+                </p>
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>

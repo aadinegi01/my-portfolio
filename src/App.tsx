@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { ScrollProgress } from './components/ScrollProgress';
+import { ScrollSkydiverOverlay } from './components/CharacterChoreography';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { TechStack } from './components/TechStack';
@@ -22,7 +23,7 @@ export default function App() {
     const target = document.getElementById(sectionId);
     if (target) {
       const headerEl = document.querySelector('header');
-      const headerHeight = headerEl ? headerEl.getBoundingClientRect().bottom + 14 : 80;
+      const headerHeight = headerEl ? headerEl.getBoundingClientRect().bottom + 14 : 84;
       const y = target.getBoundingClientRect().top + window.scrollY - headerHeight;
       window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       setActiveSection(sectionId);
@@ -30,7 +31,16 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ['home', 'about', 'tech-stack', 'ai-ml', 'projects', 'journey', 'contact'];
+    const sectionIds = [
+      'home',
+      'about',
+      'tech-stack',
+      'ai-ml',
+      'projects',
+      'journey',
+      'milestones',
+      'contact',
+    ];
 
     const handleScroll = () => {
       const offsets: SectionOffset[] = [];
@@ -55,8 +65,9 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#EFE7DA] text-[#0F3F2B] font-sans-editorial selection:bg-[#E83B2B] selection:text-[#EFE7DA]">
+    <div className="min-h-screen bg-[#EFE7DA] text-[#0F3F2B] font-sans-clean">
       <ScrollProgress />
+      <ScrollSkydiverOverlay />
       <Navbar activeSection={activeSection} onNavigate={navigateToSection} />
       <main>
         <Hero onNavigate={navigateToSection} />

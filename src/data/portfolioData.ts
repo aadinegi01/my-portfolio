@@ -91,7 +91,7 @@ export const portfolioData = {
     topLabel: 'DIGITAL THINKER / FUTURE BUILDER',
     roleLines: ['ASPIRING AI ENGINEER', 'FUTURE ENTREPRENEUR'],
     intro:
-      'Aaditya Singh Negi — an 18-year-old aspiring All-in-One AI Engineer pursuing B.Tech CSE (AI & ML) in Bhopal, building intelligent systems toward CHAKRAVYUH.',
+      '18-year-old aspiring All-in-One AI Engineer · B.Tech CSE (AI & ML) in Bhopal · Building toward CHAKRAVYUH.',
     institution: 'Bansal Institute of Research, Technology and Science',
     location: 'Kokta Bypass Road, Bhopal, Madhya Pradesh, India',
     course: 'B.Tech in Computer Science Engineering (Artificial Intelligence & Machine Learning)',
@@ -118,18 +118,15 @@ export const portfolioData = {
     sectionNumber: '01',
     headingLines: ['THINK BEYOND LIMITS.', 'ALL-IN-ONE AI ENGINEER.', 'VISION: CHAKRAVYUH.'],
     paragraphs: [
-      'My name is Aaditya Singh Negi, an 18-year-old aspiring AI Engineer, technology enthusiast, and future entrepreneur currently pursuing a B.Tech in Computer Science Engineering (Artificial Intelligence & Machine Learning) at Bansal Institute of Research, Technology and Science, Kokta Bypass Road, Bhopal, Madhya Pradesh, India.',
-      'I am passionate about exploring the limitless possibilities of Artificial Intelligence and building intelligent systems that can transform the way people interact with technology.',
-      'My vision goes beyond becoming a traditional software developer. I aspire to become an All-in-One AI Engineer — someone capable of understanding, designing, developing, integrating, and orchestrating intelligent AI systems. I want to master the complete AI ecosystem, from machine learning and deep learning to automation, intelligent agents, advanced software development, and emerging AI technologies.',
-      "I believe the future belongs to those who don't just use technology but understand it, innovate with it, and create something extraordinary with it.",
-      'I enjoy exploring new ideas, experimenting with technology, solving challenging problems, and continuously expanding my technical knowledge. Every new concept I learn is another step towards turning my ideas into real-world innovations.',
+      '18-year-old B.Tech CSE (AI & ML) student at Bansal Institute of Research, Technology and Science, Bhopal.',
+      'Aspiring All-in-One AI Engineer mastering machine learning, deep learning, intelligent agents, automation, and software systems to build practical AI solutions.',
+      'Driven to understand technology deeply, experiment relentlessly, and turn ambitious ideas into real-world impact.',
     ],
     beyondEngineering: {
       title: 'BEYOND ENGINEERING',
       paragraphs: [
-        'One of my biggest ambitions is to establish my own technology company, CHAKRAVYUH — a vision driven by innovation, intelligence, automation, and next-generation AI solutions.',
-        'My goal is to build an ecosystem of intelligent technologies that can solve real-world problems, simplify complex tasks, and push the boundaries of what AI can achieve.',
-        "I don't want to limit myself to a single technology, programming language, or domain. I want to become someone who can connect different technologies, build complete intelligent solutions, and turn ambitious ideas into reality.",
+        'Building toward my own tech venture, CHAKRAVYUH — creating an ecosystem of intelligent automation and next-generation AI solutions.',
+        'Focused on connecting multiple technologies end-to-end rather than staying confined to a single stack or domain.',
       ],
     },
     mindset: {
@@ -143,27 +140,26 @@ export const portfolioData = {
         {
           index: '02',
           title: "Build, Don't Just Imagine",
-          description: 'Turn creative ideas into practical solutions.',
+          description: 'Turn ideas into practical software.',
         },
         {
           index: '03',
           title: 'Master AI',
-          description: 'Understand how intelligent systems work and how to build and orchestrate them.',
+          description: 'Understand and orchestrate intelligent systems.',
         },
         {
           index: '04',
           title: 'Innovate Continuously',
-          description: 'Learn, experiment, fail, improve, and evolve.',
+          description: 'Learn, experiment, iterate, and evolve.',
         },
         {
           index: '05',
           title: 'Create an Impact',
-          description: 'Build technology that makes a meaningful difference.',
+          description: 'Build tech that solves meaningful problems.',
         },
       ],
-      closingStatement: 'I am not just preparing for the future of AI. I am preparing to build it.',
-      closingSubtext:
-        'This is just the beginning of my journey. The vision is CHAKRAVYUH, and the mission is to build something extraordinary.',
+      closingStatement: 'Not just preparing for the future of AI — preparing to build it.',
+      closingSubtext: 'Vision: CHAKRAVYUH · Mission: Build something extraordinary.',
     },
     interests: [
       'All-in-One AI Engineering',
@@ -176,8 +172,7 @@ export const portfolioData = {
     sectionLabel: '02 / TECH STACK',
     sectionNumber: '02',
     headingLines: ['MY TOOLS.', 'MY TECHNOLOGIES.', 'MY LEARNING.'],
-    disclaimer:
-      'Suggested technical focus areas and tools currently under active study. Proficiency ratings remain hidden until verified through completed work.',
+    disclaimer: 'Core stack and focus areas under active study.',
     categories: [
       { id: 'all' as TechCategoryId, label: 'ALL AREAS' },
       { id: 'languages' as TechCategoryId, label: 'A. LANGUAGES' },
@@ -192,7 +187,7 @@ export const portfolioData = {
         name: 'Python',
         category: 'languages',
         categoryLabel: 'Programming Languages',
-        focusNote: 'Core language for AI/ML experiments and scripting',
+        focusNote: 'AI/ML experiments & scripting',
         proficiency: null,
       },
       {
@@ -200,7 +195,7 @@ export const portfolioData = {
         name: 'C',
         category: 'languages',
         categoryLabel: 'Programming Languages',
-        focusNote: 'Foundational memory, pointers, and systems thinking',
+        focusNote: 'Memory, pointers & systems',
         proficiency: null,
       },
       {
@@ -208,7 +203,7 @@ export const portfolioData = {
         name: 'C++',
         category: 'languages',
         categoryLabel: 'Programming Languages',
-        focusNote: 'Data structures, algorithms, and computational speed',
+        focusNote: 'DSA & computational speed',
         proficiency: null,
       },
       // B. Artificial Intelligence & Machine Learning
@@ -217,7 +212,7 @@ export const portfolioData = {
         name: 'Artificial Intelligence',
         category: 'ai-ml',
         categoryLabel: 'AI & Machine Learning',
-        focusNote: 'Search, reasoning, and intelligent agent paradigms',
+        focusNote: 'Reasoning & intelligent agents',
         proficiency: null,
       },
       {
@@ -225,7 +220,7 @@ export const portfolioData = {
         name: 'Machine Learning',
         category: 'ai-ml',
         categoryLabel: 'AI & Machine Learning',
-        focusNote: 'Supervised & unsupervised pattern recognition',
+        focusNote: 'Pattern recognition models',
         proficiency: null,
       },
       {
@@ -233,7 +228,7 @@ export const portfolioData = {
         name: 'Data Analysis',
         category: 'ai-ml',
         categoryLabel: 'AI & Machine Learning',
-        focusNote: 'Exploring datasets, cleaning, and statistical insight',
+        focusNote: 'Datasets & statistical insight',
         proficiency: null,
       },
       {
@@ -241,7 +236,7 @@ export const portfolioData = {
         name: 'Computer Vision',
         category: 'ai-ml',
         categoryLabel: 'AI & Machine Learning',
-        focusNote: 'Image representation, filters, and visual inference',
+        focusNote: 'Visual processing & inference',
         proficiency: null,
       },
       // C. Web Development
@@ -250,7 +245,7 @@ export const portfolioData = {
         name: 'HTML',
         category: 'web',
         categoryLabel: 'Web Development',
-        focusNote: 'Semantic document structure and accessibility',
+        focusNote: 'Semantic markup & accessibility',
         proficiency: null,
       },
       {
@@ -258,7 +253,7 @@ export const portfolioData = {
         name: 'CSS',
         category: 'web',
         categoryLabel: 'Web Development',
-        focusNote: 'Responsive layouts, grid systems, and motion',
+        focusNote: 'Responsive layouts & motion',
         proficiency: null,
       },
       // D. Developer Tools
@@ -267,7 +262,7 @@ export const portfolioData = {
         name: 'Git',
         category: 'tools',
         categoryLabel: 'Developer Tools',
-        focusNote: 'Version tracking, branching, and clean commit history',
+        focusNote: 'Branching & version control',
         proficiency: null,
       },
       {
@@ -275,7 +270,7 @@ export const portfolioData = {
         name: 'GitHub',
         category: 'tools',
         categoryLabel: 'Developer Tools',
-        focusNote: 'Code hosting, documentation, and open collaboration',
+        focusNote: 'Code hosting & collaboration',
         proficiency: null,
       },
       {
@@ -283,7 +278,7 @@ export const portfolioData = {
         name: 'Visual Studio Code',
         category: 'tools',
         categoryLabel: 'Developer Tools',
-        focusNote: 'Primary editor for software and web workflows',
+        focusNote: 'Primary editor for code & web',
         proficiency: null,
       },
     ] as TechItem[],
@@ -292,15 +287,13 @@ export const portfolioData = {
     sectionLabel: '03 / BEYOND THE CODE',
     sectionNumber: '03',
     headingLines: ['EXPLORING', 'ARTIFICIAL', 'INTELLIGENCE.'],
-    subtitle:
-      'Core areas of technical curiosity and ongoing study — mapping how intelligent systems perceive, learn, reason, and assist human workflows.',
+    subtitle: 'Core AI & ML domains currently under active study.',
     topics: [
       {
         index: '01',
         id: 'machine-learning',
         title: 'MACHINE LEARNING',
-        description:
-          'Learning how algorithms identify patterns and make predictions from data.',
+        description: 'Predicting patterns from structured data.',
         focusTag: 'Area of Study · Pattern Inference',
         nodeCoords: { x: 18, y: 24 },
         connections: ['deep-learning', 'nlp', 'computer-vision'],
@@ -309,7 +302,7 @@ export const portfolioData = {
         index: '02',
         id: 'deep-learning',
         title: 'DEEP LEARNING',
-        description: 'Exploring multilayer neural-network architectures.',
+        description: 'Multilayer neural-network architectures.',
         focusTag: 'Area of Study · Neural Representations',
         nodeCoords: { x: 50, y: 18 },
         connections: ['machine-learning', 'computer-vision', 'generative-ai'],
@@ -318,8 +311,7 @@ export const portfolioData = {
         index: '03',
         id: 'nlp',
         title: 'NATURAL LANGUAGE PROCESSING',
-        description:
-          'Understanding how computers process and interpret human language.',
+        description: 'Processing and interpreting human language.',
         focusTag: 'Area of Study · Linguistic Models',
         nodeCoords: { x: 22, y: 72 },
         connections: ['machine-learning', 'generative-ai', 'automation'],
@@ -328,8 +320,7 @@ export const portfolioData = {
         index: '04',
         id: 'computer-vision',
         title: 'COMPUTER VISION',
-        description:
-          'Exploring how machines interpret visual information.',
+        description: 'Teaching machines to interpret visual data.',
         focusTag: 'Area of Study · Visual Perception',
         nodeCoords: { x: 78, y: 28 },
         connections: ['deep-learning', 'generative-ai', 'automation'],
@@ -338,8 +329,7 @@ export const portfolioData = {
         index: '05',
         id: 'generative-ai',
         title: 'GENERATIVE AI',
-        description:
-          'Understanding AI systems capable of generating new content.',
+        description: 'AI systems capable of synthesizing content.',
         focusTag: 'Area of Study · Synthesis & Reasoning',
         nodeCoords: { x: 54, y: 56 },
         connections: ['deep-learning', 'nlp', 'computer-vision', 'automation'],
@@ -348,8 +338,7 @@ export const portfolioData = {
         index: '06',
         id: 'automation',
         title: 'INTELLIGENT AUTOMATION',
-        description:
-          'Exploring how software can automate repetitive and complex workflows.',
+        description: 'Automating complex, multi-step software workflows.',
         focusTag: 'Area of Study · Workflow Systems',
         nodeCoords: { x: 80, y: 76 },
         connections: ['nlp', 'computer-vision', 'generative-ai'],
@@ -360,9 +349,8 @@ export const portfolioData = {
     sectionLabel: '04 / SELECTED WORK',
     sectionNumber: '04',
     headingLines: ['IDEAS IN PROGRESS.', 'PROJECTS COMING SOON.'],
-    bannerTitle: 'THE NEXT CHAPTER IS UNDER DEVELOPMENT.',
-    bannerDescription:
-      'Currently exploring ideas, experimenting with technologies and preparing new projects.',
+    bannerTitle: 'UNDER DEVELOPMENT.',
+    bannerDescription: 'Exploring ideas and building upcoming AI & web prototypes.',
     upcomingSlots: [
       {
         index: '01',
@@ -370,8 +358,7 @@ export const portfolioData = {
         category: 'AI / MACHINE LEARNING',
         status: 'COMING SOON',
         headline: 'INTELLIGENT MODELING & DATA EXPERIMENTS',
-        plannedFocus:
-          'Reserved for upcoming machine learning experiments, predictive analysis notebooks, and applied AI prototypes.',
+        plannedFocus: 'Upcoming ML notebooks, predictive models, and applied AI prototypes.',
         intendedStack: ['Python', 'Jupyter Notebook', 'Machine Learning', 'Data Analysis'],
         visualMotif: 'neural',
       },
@@ -381,8 +368,7 @@ export const portfolioData = {
         category: 'WEB DEVELOPMENT',
         status: 'COMING SOON',
         headline: 'MODERN INTERACTIVE WEB APPLICATIONS',
-        plannedFocus:
-          'Reserved for full-stack web tools, clean user interfaces, and API-connected software products.',
+        plannedFocus: 'Full-stack web utilities, clean interfaces, and API-connected tools.',
         intendedStack: ['React', 'JavaScript', 'Node.js', 'Tailwind CSS'],
         visualMotif: 'interface',
       },
@@ -392,8 +378,7 @@ export const portfolioData = {
         category: 'EXPERIMENTAL TECHNOLOGY',
         status: 'COMING SOON',
         headline: 'APPLIED AUTOMATION & PROTOTYPES',
-        plannedFocus:
-          'Reserved for interdisciplinary builds bridging AI concepts, developer tooling, and everyday problem solving.',
+        plannedFocus: 'Interdisciplinary builds combining AI logic and workflow automation.',
         intendedStack: ['Python', 'APIs', 'Automation', 'Systems Design'],
         visualMotif: 'experiment',
       },
@@ -405,15 +390,14 @@ export const portfolioData = {
     sectionLabel: '05 / MY JOURNEY',
     sectionNumber: '05',
     headingLines: ['EVERY EXPERT', 'STARTS AS A BEGINNER.'],
-    note: 'Timeline reflects verified academic identity and active learning areas. Additional milestones can be updated as new achievements are completed.',
+    note: 'Verified academic track and active AI/ML milestones.',
     milestones: [
       {
         id: 'academic-foundation',
         phaseLabel: 'CURRENT',
         category: 'EDUCATION',
         title: 'Bansal Institute of Research, Technology and Science',
-        description:
-          'Studying as an AI/ML student, building a structured academic foundation in computer science, mathematics, and modern engineering concepts.',
+        description: 'B.Tech CSE (AI & ML) — building a foundation in CS, math, and engineering.',
         confirmed: true,
       },
       {
@@ -421,8 +405,7 @@ export const portfolioData = {
         phaseLabel: 'FOUNDATION',
         category: 'PROGRAMMING',
         title: 'Core Programming & Problem Solving',
-        description:
-          'Developing comfort with programming logic, syntax, and computational thinking across foundational languages like C, C++, Python, and JavaScript.',
+        description: 'Building problem-solving fluency in C, C++, Python, and JavaScript.',
         confirmed: true,
       },
       {
@@ -430,8 +413,7 @@ export const portfolioData = {
         phaseLabel: 'EXPLORING',
         category: 'AI & ML',
         title: 'Exploring Artificial Intelligence & Machine Learning',
-        description:
-          'Diving into how data-driven models learn patterns, neural architectures process signals, and AI concepts translate into practical software.',
+        description: 'Studying data-driven models, neural architectures, and applied AI.',
         confirmed: true,
       },
       {
@@ -439,8 +421,7 @@ export const portfolioData = {
         phaseLabel: 'LEARNING',
         category: 'WEB DEVELOPMENT',
         title: 'Modern Web Interfaces & Developer Tooling',
-        description:
-          'Practicing component-based UI architecture, responsive design, and version-controlled workflows with Git and GitHub.',
+        description: 'Practicing responsive UI components and version control with Git & GitHub.',
         confirmed: true,
       },
       {
@@ -448,8 +429,7 @@ export const portfolioData = {
         phaseLabel: '01 DEC 2026',
         category: 'HACKATHON',
         title: 'PromptWars × DevLinkHub — 8-Hour AI Buildathon',
-        description:
-          'Participated in an 8-hour AI Buildathon at Bansal Institute of Science and Technology (BIST), Bhopal, applying AI technologies, creativity, and problem-solving under challenge conditions (Certificate ID: CERT-2026-0006).',
+        description: 'Completed 8-hour AI Buildathon at BIST, Bhopal (ID: CERT-2026-0006).',
         confirmed: true,
       },
       {
@@ -457,8 +437,7 @@ export const portfolioData = {
         phaseLabel: 'UPCOMING',
         category: 'ROADMAP',
         title: 'First Applied Projects & Technical Collaboration',
-        description:
-          'Preparing hands-on AI/ML and software builds, open-source repositories, and technical event participation as the portfolio grows.',
+        description: 'Preparing hands-on AI/ML builds, open-source repos, and upcoming hackathons.',
         confirmed: false,
       },
     ] as JourneyMilestone[],
@@ -513,7 +492,7 @@ export const portfolioData = {
           'Build with AI',
         ],
         description:
-          'Successfully participated in PromptWars × DevLinkHub, an 8-hour AI Buildathon held on 1st December 2026 at Bansal Institute of Science and Technology, Bhopal — demonstrating creativity, problem-solving abilities, and practical application of AI technologies while developing solutions during the challenge.',
+          'Completed an 8-hour AI Buildathon on 1st December 2026 at Bansal Institute of Science and Technology, Bhopal — applying AI problem-solving to build practical challenge solutions.',
       },
     ] as HackathonMilestone[],
   },
@@ -521,7 +500,6 @@ export const portfolioData = {
     sectionLabel: '07 / GET IN TOUCH',
     sectionNumber: '07',
     headingLines: ["LET'S BUILD", 'SOMETHING', 'MEANINGFUL.'],
-    supportingText:
-      'Have an interesting idea, collaboration opportunity or technology-related discussion? I would love to connect, learn and explore new possibilities.',
+    supportingText: 'Open to ideas, collaborations, and technology conversations.',
   },
 } as const;
