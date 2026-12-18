@@ -25,23 +25,23 @@ export function AIExploration() {
   return (
     <section
       id="ai-ml"
-      className="scroll-mt-24 bg-[#EFE7DA] py-16 sm:py-24"
+      className="scroll-mt-24 bg-gradient-to-b from-[#FFFFFF] to-[#EAF7FF]/70 py-16 sm:py-24"
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="bg-[#0F3F2B] text-[#EFE7DA] rounded-3xl p-7 sm:p-12 shadow-[0_28px_70px_rgba(15,63,43,0.22)] border border-[#EFE7DA]/12 space-y-12">
+        <div className="bg-gradient-to-br from-[#0B2239] via-[#10324D] to-[#16486B] text-[#FFFFFF] rounded-3xl p-7 sm:p-12 shadow-[0_28px_75px_rgba(36,123,160,0.25)] border border-[#87CEEB]/30 space-y-12">
           {/* Header */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-8 border-b border-[#EFE7DA]/12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-8 border-b border-[#87CEEB]/20">
             <div className="lg:col-span-7 space-y-3">
-              <p className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#E83B2B]">
+              <p className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#87CEEB]">
                 03 · Beyond The Code
               </p>
-              <h2 className="font-display font-extrabold text-[clamp(2rem,4.4vw,3.4rem)] leading-[0.98] tracking-[-0.03em] text-balance">
+              <h2 className="font-display font-extrabold text-[clamp(2rem,4.4vw,3.4rem)] leading-[0.98] tracking-[-0.03em] text-balance text-[#FFFFFF]">
                 Exploring Artificial Intelligence.
               </h2>
             </div>
 
             <div className="lg:col-span-5">
-              <p className="text-sm sm:text-[15px] leading-relaxed text-[#EFE7DA]/80">
+              <p className="text-sm sm:text-[15px] leading-relaxed text-[#EAF7FF]/85">
                 {portfolioData.aiExploration.subtitle}
               </p>
             </div>
@@ -50,15 +50,15 @@ export function AIExploration() {
           {/* Interactive Topology Canvas + Selectable Topic Rows */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <div className="lg:col-span-6 space-y-5">
-              <div className="flex items-center justify-between font-mono-tech text-[10.5px] tracking-[0.16em] uppercase text-[#EFE7DA]/70">
+              <div className="flex items-center justify-between font-mono-tech text-[10.5px] tracking-[0.16em] uppercase text-[#EAF7FF]/75">
                 <span>Neural Topology Explorer</span>
-                <span className="text-[#E83B2B]">Area · {activeTopic.index}</span>
+                <span className="text-[#87CEEB]">Area · {activeTopic.index}</span>
               </div>
 
-              <div className="relative rounded-2xl border border-[#EFE7DA]/15 bg-[#0F3F2B] shadow-inner aspect-[16/11] w-full overflow-hidden">
+              <div className="relative rounded-2xl border border-[#87CEEB]/25 bg-[#091D30] shadow-[inset_0_0_32px_rgba(135,206,235,0.1)] aspect-[16/11] w-full overflow-hidden">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[#EFE7DA]/[0.04]"
+                  className="pointer-events-none absolute inset-0 bg-radial from-[#87CEEB]/10 via-transparent to-transparent"
                 />
                 <svg
                   viewBox="0 0 100 100"
@@ -77,8 +77,8 @@ export function AIExploration() {
                         y1={from.nodeCoords.y}
                         x2={to.nodeCoords.x}
                         y2={to.nodeCoords.y}
-                        stroke={isConnected ? '#E83B2B' : 'rgba(239,231,218,0.18)'}
-                        strokeWidth={isConnected ? 0.65 : 0.3}
+                        stroke={isConnected ? '#87CEEB' : 'rgba(234,247,255,0.18)'}
+                        strokeWidth={isConnected ? 0.7 : 0.3}
                       />
                     );
                   })}
@@ -97,9 +97,9 @@ export function AIExploration() {
                           <circle
                             cx={topic.nodeCoords.x}
                             cy={topic.nodeCoords.y}
-                            r="6"
-                            fill="#E83B2B"
-                            opacity="0.24"
+                            r="6.2"
+                            fill="#87CEEB"
+                            opacity="0.28"
                           />
                         )}
                         <circle
@@ -108,10 +108,10 @@ export function AIExploration() {
                           r={isSelected ? 2.8 : isNeighbor ? 1.9 : 1.3}
                           fill={
                             isSelected
-                              ? '#E83B2B'
+                              ? '#87CEEB'
                               : isNeighbor
-                                ? '#EFE7DA'
-                                : 'rgba(239,231,218,0.48)'
+                                ? '#FFFFFF'
+                                : 'rgba(234,247,255,0.48)'
                           }
                         />
                         <text
@@ -120,10 +120,10 @@ export function AIExploration() {
                           textAnchor="middle"
                           fill={
                             isSelected
-                              ? '#EFE7DA'
+                              ? '#FFFFFF'
                               : isNeighbor
-                                ? 'rgba(239,231,218,0.88)'
-                                : 'rgba(239,231,218,0.45)'
+                                ? 'rgba(234,247,255,0.9)'
+                                : 'rgba(234,247,255,0.48)'
                           }
                           fontSize="3.2"
                           fontFamily="JetBrains Mono, monospace"
@@ -141,22 +141,22 @@ export function AIExploration() {
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.2 }}
-                className="rounded-2xl border border-[#EFE7DA]/15 bg-[#EFE7DA]/[0.06] p-6"
+                className="rounded-2xl border border-[#87CEEB]/25 bg-[#FFFFFF]/[0.07] p-6"
               >
                 <div className="flex items-center justify-between text-[10.5px] font-mono-tech tracking-[0.16em] uppercase">
-                  <span className="text-[#E83B2B]">{activeTopic.focusTag}</span>
-                  <span className="text-[#EFE7DA]/65">{activeTopic.index} / 06</span>
+                  <span className="text-[#87CEEB]">{activeTopic.focusTag}</span>
+                  <span className="text-[#EAF7FF]/65">{activeTopic.index} / 06</span>
                 </div>
-                <h3 className="font-display font-bold text-2xl text-[#EFE7DA] mt-2">
+                <h3 className="font-display font-bold text-2xl text-[#FFFFFF] mt-2">
                   {activeTopic.title}
                 </h3>
-                <p className="text-sm text-[#EFE7DA]/80 leading-relaxed mt-2">
+                <p className="text-sm text-[#EAF7FF]/85 leading-relaxed mt-2">
                   {activeTopic.description}
                 </p>
               </motion.div>
             </div>
 
-            <div className="lg:col-span-6 divide-y divide-[#EFE7DA]/12">
+            <div className="lg:col-span-6 divide-y divide-[#87CEEB]/18">
               {topics.map((topic) => {
                 const isSelected = topic.id === activeTopic.id;
                 return (
@@ -167,22 +167,22 @@ export function AIExploration() {
                     onMouseEnter={() => setActiveTopic(topic)}
                     aria-pressed={isSelected}
                     className={`w-full text-left py-4 px-4 sm:px-5 rounded-xl transition-colors cursor-pointer flex items-start justify-between gap-4 ${
-                      isSelected ? 'bg-[#EFE7DA]/10' : 'hover:bg-[#EFE7DA]/[0.05]'
+                      isSelected ? 'bg-[#87CEEB]/15' : 'hover:bg-[#FFFFFF]/[0.06]'
                     }`}
                   >
                     <div className="flex items-start gap-4">
                       <span
                         className={`font-mono-tech text-xs pt-1 tabular-nums ${
-                          isSelected ? 'text-[#E83B2B] font-semibold' : 'text-[#EFE7DA]/55'
+                          isSelected ? 'text-[#87CEEB] font-semibold' : 'text-[#EAF7FF]/55'
                         }`}
                       >
                         {topic.index}
                       </span>
                       <div>
-                        <h3 className="font-display font-semibold text-base sm:text-lg text-[#EFE7DA]">
+                        <h3 className="font-display font-semibold text-base sm:text-lg text-[#FFFFFF]">
                           {topic.title}
                         </h3>
-                        <p className="text-xs sm:text-sm text-[#EFE7DA]/70 mt-1 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[#EAF7FF]/75 mt-1 leading-relaxed">
                           {topic.description}
                         </p>
                       </div>
@@ -191,7 +191,9 @@ export function AIExploration() {
                     <span
                       aria-hidden="true"
                       className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${
-                        isSelected ? 'bg-[#E83B2B]' : 'bg-[#EFE7DA]/25'
+                        isSelected
+                          ? 'bg-[#87CEEB] shadow-[0_0_10px_rgba(135,206,235,0.85)]'
+                          : 'bg-[#EAF7FF]/25'
                       }`}
                     />
                   </button>

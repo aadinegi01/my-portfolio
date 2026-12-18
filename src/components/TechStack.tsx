@@ -83,21 +83,21 @@ export function TechStack() {
   return (
     <section
       id="tech-stack"
-      className="scroll-mt-24 bg-[#EFE7DA] py-20 sm:py-28 border-t border-[#0F3F2B]/10"
+      className="scroll-mt-24 bg-[#FFFFFF] py-20 sm:py-28 border-t border-[#87CEEB]/35"
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3">
-            <p className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#E83B2B] font-semibold">
+            <p className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#247BA0] font-semibold">
               02 · Tech Stack
             </p>
-            <h2 className="font-display font-extrabold text-[clamp(2.2rem,4.8vw,3.8rem)] leading-[0.98] tracking-[-0.03em] text-[#0F3F2B] text-balance">
+            <h2 className="font-display font-extrabold text-[clamp(2.2rem,4.8vw,3.8rem)] leading-[0.98] tracking-[-0.03em] text-[#0B2239] text-balance">
               My tools. My technologies.
             </h2>
           </div>
 
-          <p className="font-mono-tech text-xs text-[#0F3F2B]/65 tracking-wide">
+          <p className="font-mono-tech text-xs text-[#247BA0] tracking-wide">
             Curated Stack · {filteredItems.length} Items
           </p>
         </div>
@@ -106,7 +106,7 @@ export function TechStack() {
         <div
           role="tablist"
           aria-label="Filter technologies by category"
-          className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-[#0F3F2B]/[0.05] border border-[#0F3F2B]/15 shadow-[0_6px_20px_rgba(15,63,43,0.05)]"
+          className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl bg-[#EAF7FF] border border-[#87CEEB]/50 shadow-[0_6px_22px_rgba(135,206,235,0.2)]"
         >
           {portfolioData.techStack.categories.map((cat) => {
             const isActive = selectedCategory === cat.id;
@@ -117,10 +117,10 @@ export function TechStack() {
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'bg-[#0F3F2B] text-[#EFE7DA] shadow-sm'
-                    : 'text-[#0F3F2B]/75 hover:text-[#E83B2B] hover:bg-[#0F3F2B]/6'
+                    ? 'bg-[#247BA0] text-[#FFFFFF] shadow-[0_6px_18px_rgba(36,123,160,0.3)]'
+                    : 'text-[#0B2239]/75 hover:text-[#247BA0] hover:bg-[#FFFFFF]'
                 }`}
               >
                 {cat.label}
@@ -129,7 +129,7 @@ export function TechStack() {
           })}
         </div>
 
-        {/* Crisp Bone Cards Grid */}
+        {/* Crisp Pure White & Sky Blue Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {filteredItems.map((item, idx) => (
             <motion.article
@@ -138,25 +138,25 @@ export function TechStack() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.35, delay: Math.min(idx * 0.03, 0.2) }}
-              className="group bg-[#EFE7DA] hover:bg-[#0F3F2B]/[0.03] rounded-2xl border border-[#0F3F2B]/15 hover:border-[#E83B2B] p-6 shadow-[0_8px_24px_rgba(15,63,43,0.05)] hover:shadow-[0_16px_36px_rgba(15,63,43,0.1)] transition-all duration-200 flex flex-col justify-between gap-4"
+              className="group bg-[#FFFFFF] hover:bg-gradient-to-br hover:from-[#FFFFFF] hover:to-[#EAF7FF] rounded-2xl border border-[#87CEEB]/45 hover:border-[#247BA0] p-6 shadow-[0_8px_24px_rgba(36,123,160,0.06)] hover:shadow-[0_18px_40px_rgba(135,206,235,0.32)] transition-all duration-200 flex flex-col justify-between gap-4"
             >
               <div className="flex items-center justify-between">
-                <div className="w-10 h-10 rounded-xl bg-[#0F3F2B]/[0.07] group-hover:bg-[#E83B2B] text-[#0F3F2B] group-hover:text-[#EFE7DA] flex items-center justify-center transition-colors">
+                <div className="w-10 h-10 rounded-xl bg-[#EAF7FF] group-hover:bg-[#247BA0] text-[#247BA0] group-hover:text-[#FFFFFF] flex items-center justify-center transition-colors shadow-[0_4px_12px_rgba(135,206,235,0.2)]">
                   <TechMark id={item.id} />
                 </div>
-                <span className="font-mono-tech text-[11px] text-[#0F3F2B]/45 group-hover:text-[#E83B2B] tabular-nums transition-colors">
+                <span className="font-mono-tech text-[11px] text-[#0B2239]/40 group-hover:text-[#247BA0] tabular-nums transition-colors">
                   {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
                 </span>
               </div>
 
               <div>
-                <p className="font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#0F3F2B]/60">
+                <p className="font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#247BA0]/80">
                   {item.categoryLabel}
                 </p>
-                <h3 className="font-display font-bold text-lg text-[#0F3F2B] mt-1">
+                <h3 className="font-display font-bold text-lg text-[#0B2239] mt-1">
                   {item.name}
                 </h3>
-                <p className="text-sm text-[#0F3F2B]/75 leading-relaxed mt-1.5">
+                <p className="text-sm text-[#0B2239]/75 leading-relaxed mt-1.5">
                   {item.focusNote}
                 </p>
               </div>

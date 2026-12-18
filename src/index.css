@@ -1,29 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --primary-green: #0f3f2b;
-  --bg-bone: #efe7da;
-  --accent-vermillion: #e83b2b;
+  --sky-primary: #87ceeb;
+  --bg-white: #ffffff;
+  --bg-ice: #eaf7ff;
+  --accent-deep-sky: #247ba0;
+  --ink-deep: #0b2239;
 }
 
 @layer base {
   html {
-    background-color: var(--bg-bone);
-    color: var(--primary-green);
+    background-color: var(--bg-white);
+    color: var(--ink-deep);
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     overflow-x: clip;
   }
 
   body {
-    background-color: var(--bg-bone);
-    color: var(--primary-green);
+    background-color: var(--bg-white);
+    color: var(--ink-deep);
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: var(--accent-vermillion);
-    color: var(--bg-bone);
+    background-color: var(--sky-primary);
+    color: var(--ink-deep);
   }
 }
 

@@ -83,22 +83,22 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="scroll-mt-24 relative bg-[#0F3F2B] text-[#EFE7DA] overflow-hidden"
+      className="scroll-mt-24 relative bg-gradient-to-b from-[#0B2239] via-[#0E2F49] to-[#081A2C] text-[#FFFFFF] overflow-hidden"
     >
-      {/* Crisp Horizon Transition Top Edge (Bone into Bottle Green) */}
+      {/* Smooth Horizon Transition Top Edge (Milestones Sky Blue into Deep Ocean Horizon) */}
       <div
         aria-hidden="true"
-        className="h-10 sm:h-14 w-full bg-gradient-to-b from-[#EFE7DA] to-[#0F3F2B]"
+        className="h-16 sm:h-20 w-full bg-gradient-to-b from-[#BFE6FA] via-[#247BA0] to-[#0B2239]"
       />
 
       {/* Ambient Night Cloud Layers */}
       <FloatingCloudPuff
         variant="night"
-        className="absolute top-16 right-[-60px] w-[420px] opacity-65 animate-cloud-reverse"
+        className="absolute top-24 right-[-60px] w-[420px] opacity-55 animate-cloud-reverse"
       />
       <CloudLayer
         variant="night"
-        className="absolute top-12 inset-x-0 h-[150px] opacity-60"
+        className="absolute top-24 inset-x-0 h-[150px] opacity-45 [mask-image:linear-gradient(to_bottom,transparent,black_35%,black_75%,transparent)]"
       />
 
       <div className="relative z-10 max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 pt-16 sm:pt-24 pb-16">
@@ -111,18 +111,18 @@ export function Contact() {
             transition={{ duration: 0.6, ease: EASE_OUT }}
             className="lg:col-span-7 space-y-6"
           >
-            <p className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#EFE7DA]/70">
+            <p className="font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#87CEEB]">
               Get In Touch
             </p>
 
-            <h2 className="font-display font-extrabold text-[clamp(3rem,6.8vw,5.6rem)] leading-[0.94] tracking-[-0.04em] text-[#EFE7DA] text-balance">
+            <h2 className="font-display font-extrabold text-[clamp(3rem,6.8vw,5.6rem)] leading-[0.94] tracking-[-0.04em] text-[#FFFFFF] text-balance">
               Let&apos;s build
               <span className="block">
-                something<span className="text-[#E83B2B]">.</span>
+                something<span className="text-[#87CEEB]">.</span>
               </span>
             </h2>
 
-            <p className="text-sm sm:text-base text-[#EFE7DA]/80 leading-relaxed max-w-lg">
+            <p className="text-sm sm:text-base text-[#EAF7FF]/85 leading-relaxed max-w-lg">
               {portfolioData.contact.supportingText}
             </p>
 
@@ -131,7 +131,7 @@ export function Contact() {
                 type="button"
                 onClick={() => setComposerOpen((prev) => !prev)}
                 aria-expanded={composerOpen}
-                className="inline-flex items-center gap-2 rounded-full bg-[#E83B2B] hover:bg-[#EFE7DA] text-[#EFE7DA] hover:text-[#0F3F2B] px-6 py-3 text-xs font-bold tracking-wide transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-2 rounded-full bg-[#87CEEB] hover:bg-[#FFFFFF] text-[#0B2239] px-6 py-3 text-xs font-bold tracking-wide transition-all cursor-pointer whitespace-nowrap shadow-[0_10px_30px_rgba(135,206,235,0.35)]"
               >
                 <span>{composerOpen ? 'Close Message Form' : "Let's Connect"}</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -139,15 +139,15 @@ export function Contact() {
 
               <a
                 href={`mailto:${portfolioData.profile.email}`}
-                className="inline-flex items-center gap-2 rounded-full border border-[#EFE7DA]/25 hover:border-[#E83B2B] px-5 py-3 text-xs font-medium text-[#EFE7DA] hover:text-[#E83B2B] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-[#87CEEB]/35 hover:border-[#87CEEB] px-5 py-3 text-xs font-medium text-[#FFFFFF] hover:text-[#87CEEB] transition-colors"
               >
-                <Mail className="w-3.5 h-3.5 text-[#E83B2B]" aria-hidden="true" />
+                <Mail className="w-3.5 h-3.5 text-[#87CEEB]" aria-hidden="true" />
                 <span>{portfolioData.profile.email}</span>
               </a>
             </div>
           </motion.div>
 
-          {/* Right Side: Iconic 3-Point Superhero Landing Character + Glowing Vermillion Ground Impact Ring */}
+          {/* Right Side: Iconic 3-Point Superhero Landing Character + Glowing Sky Blue Ground Impact Ring */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: -28, scale: 0.94 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -155,7 +155,7 @@ export function Contact() {
             transition={{ duration: 0.75, ease: EASE_OUT }}
             className="lg:col-span-5 flex flex-col items-center justify-center pt-4"
           >
-            <SuperheroLandingSVG className="w-[260px] sm:w-[310px] h-auto drop-shadow-[0_24px_50px_rgba(15,63,43,0.45)]" />
+            <SuperheroLandingSVG className="w-[260px] sm:w-[310px] h-auto drop-shadow-[0_24px_50px_rgba(135,206,235,0.28)]" />
           </motion.div>
         </div>
 
@@ -166,15 +166,15 @@ export function Contact() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, ease: EASE_OUT }}
             onSubmit={handleSubmit}
-            className="mt-12 rounded-3xl border border-[#EFE7DA]/18 bg-[#EFE7DA]/[0.06] backdrop-blur-md p-6 sm:p-10 space-y-6 max-w-3xl"
+            className="mt-12 rounded-3xl border border-[#87CEEB]/30 bg-[#FFFFFF]/[0.06] backdrop-blur-md p-6 sm:p-10 space-y-6 max-w-3xl shadow-[0_20px_50px_rgba(135,206,235,0.12)]"
             noValidate
           >
-            <div className="flex items-center justify-between border-b border-[#EFE7DA]/14 pb-4">
+            <div className="flex items-center justify-between border-b border-[#87CEEB]/20 pb-4">
               <div>
-                <p className="font-mono-tech text-[10.5px] tracking-[0.16em] uppercase text-[#E83B2B]">
+                <p className="font-mono-tech text-[10.5px] tracking-[0.16em] uppercase text-[#87CEEB]">
                   Direct Message
                 </p>
-                <h3 className="font-display font-bold text-2xl text-[#EFE7DA] mt-0.5">
+                <h3 className="font-display font-bold text-2xl text-[#FFFFFF] mt-0.5">
                   Send a Note to {portfolioData.profile.fullName}
                 </h3>
               </div>
@@ -182,7 +182,7 @@ export function Contact() {
                 type="button"
                 onClick={() => setComposerOpen(false)}
                 aria-label="Close contact form"
-                className="w-9 h-9 rounded-full border border-[#EFE7DA]/20 hover:border-[#E83B2B] hover:text-[#E83B2B] text-[#EFE7DA] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full border border-[#87CEEB]/30 hover:border-[#87CEEB] hover:text-[#87CEEB] text-[#FFFFFF] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -192,7 +192,7 @@ export function Contact() {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#EFE7DA]/80 mb-2"
+                  className="block font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#EAF7FF]/80 mb-2"
                 >
                   Your Name
                 </label>
@@ -202,17 +202,17 @@ export function Contact() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Rohan Sharma"
-                  className="w-full rounded-xl border border-[#EFE7DA]/20 bg-[#0F3F2B] px-4 py-3 text-sm text-[#EFE7DA] placeholder:text-[#EFE7DA]/40 focus:border-[#E83B2B] focus:outline-none"
+                  className="w-full rounded-xl border border-[#87CEEB]/30 bg-[#091D30] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#EAF7FF]/40 focus:border-[#87CEEB] focus:outline-none"
                 />
                 {errors.name && (
-                  <p className="text-xs text-[#E83B2B] mt-1.5 font-medium">{errors.name}</p>
+                  <p className="text-xs text-[#87CEEB] mt-1.5 font-medium">{errors.name}</p>
                 )}
               </div>
 
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#EFE7DA]/80 mb-2"
+                  className="block font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#EAF7FF]/80 mb-2"
                 >
                   Your Email
                 </label>
@@ -222,10 +222,10 @@ export function Contact() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-[#EFE7DA]/20 bg-[#0F3F2B] px-4 py-3 text-sm text-[#EFE7DA] placeholder:text-[#EFE7DA]/40 focus:border-[#E83B2B] focus:outline-none"
+                  className="w-full rounded-xl border border-[#87CEEB]/30 bg-[#091D30] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#EAF7FF]/40 focus:border-[#87CEEB] focus:outline-none"
                 />
                 {errors.email && (
-                  <p className="text-xs text-[#E83B2B] mt-1.5 font-medium">{errors.email}</p>
+                  <p className="text-xs text-[#87CEEB] mt-1.5 font-medium">{errors.email}</p>
                 )}
               </div>
             </div>
@@ -233,7 +233,7 @@ export function Contact() {
             <div>
               <label
                 htmlFor="contact-subject"
-                className="block font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#EFE7DA]/80 mb-2"
+                className="block font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#EAF7FF]/80 mb-2"
               >
                 Subject
               </label>
@@ -243,17 +243,17 @@ export function Contact() {
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="AI/ML Collaboration or Inquiry"
-                className="w-full rounded-xl border border-[#EFE7DA]/20 bg-[#0F3F2B] px-4 py-3 text-sm text-[#EFE7DA] placeholder:text-[#EFE7DA]/40 focus:border-[#E83B2B] focus:outline-none"
+                className="w-full rounded-xl border border-[#87CEEB]/30 bg-[#091D30] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#EAF7FF]/40 focus:border-[#87CEEB] focus:outline-none"
               />
               {errors.subject && (
-                <p className="text-xs text-[#E83B2B] mt-1.5 font-medium">{errors.subject}</p>
+                <p className="text-xs text-[#87CEEB] mt-1.5 font-medium">{errors.subject}</p>
               )}
             </div>
 
             <div>
               <label
                 htmlFor="contact-message"
-                className="block font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#EFE7DA]/80 mb-2"
+                className="block font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#EAF7FF]/80 mb-2"
               >
                 Message
               </label>
@@ -263,20 +263,20 @@ export function Contact() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Share your idea, collaboration details, or message..."
-                className="w-full rounded-xl border border-[#EFE7DA]/20 bg-[#0F3F2B] px-4 py-3 text-sm text-[#EFE7DA] placeholder:text-[#EFE7DA]/40 focus:border-[#E83B2B] focus:outline-none"
+                className="w-full rounded-xl border border-[#87CEEB]/30 bg-[#091D30] px-4 py-3 text-sm text-[#FFFFFF] placeholder:text-[#EAF7FF]/40 focus:border-[#87CEEB] focus:outline-none"
               />
               {errors.message && (
-                <p className="text-xs text-[#E83B2B] mt-1.5 font-medium">{errors.message}</p>
+                <p className="text-xs text-[#87CEEB] mt-1.5 font-medium">{errors.message}</p>
               )}
             </div>
 
             {statusMessage && (
-              <div className="rounded-xl border border-[#EFE7DA]/20 bg-[#0F3F2B] p-4 space-y-2">
-                <p className="text-sm text-[#EFE7DA]">{statusMessage}</p>
+              <div className="rounded-xl border border-[#87CEEB]/30 bg-[#091D30] p-4 space-y-2">
+                <p className="text-sm text-[#FFFFFF]">{statusMessage}</p>
                 {mailtoFallback && (
                   <a
                     href={mailtoFallback}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#E83B2B] underline underline-offset-4"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#87CEEB] underline underline-offset-4"
                   >
                     <span>Open Pre-filled Email Draft</span>
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -289,7 +289,7 @@ export function Contact() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-full bg-[#E83B2B] hover:bg-[#EFE7DA] disabled:opacity-60 text-[#EFE7DA] hover:text-[#0F3F2B] px-6 py-3 text-xs font-bold tracking-wide transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#87CEEB] hover:bg-[#FFFFFF] disabled:opacity-60 text-[#0B2239] px-6 py-3 text-xs font-bold tracking-wide transition-colors cursor-pointer shadow-[0_8px_24px_rgba(135,206,235,0.3)]"
               >
                 <Send className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{submitting ? 'Sending...' : 'Send Message'}</span>

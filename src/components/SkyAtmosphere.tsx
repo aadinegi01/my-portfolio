@@ -4,10 +4,10 @@ interface CloudBankProps {
 }
 
 export function CloudLayer({ variant = 'day', className = '' }: CloudBankProps) {
-  const fillPrimary = '#EFE7DA';
-  const fillSecondary = variant === 'day' ? '#EFE7DA' : '#EFE7DA';
-  const opacityMain = variant === 'day' ? 0.92 : 0.08;
-  const opacitySoft = variant === 'day' ? 0.55 : 0.04;
+  const fillPrimary = variant === 'day' ? '#FFFFFF' : '#247BA0';
+  const fillSecondary = variant === 'day' ? '#EAF7FF' : '#87CEEB';
+  const opacityMain = variant === 'day' ? 0.92 : 0.24;
+  const opacitySoft = variant === 'day' ? 0.72 : 0.14;
 
   return (
     <div
@@ -51,8 +51,8 @@ export function FloatingCloudPuff({
   variant = 'day',
   className = '',
 }: CloudBankProps) {
-  const fill = '#EFE7DA';
-  const groupOpacity = variant === 'day' ? 1 : 0.08;
+  const fill = variant === 'day' ? '#FFFFFF' : '#247BA0';
+  const groupOpacity = variant === 'day' ? 0.94 : 0.24;
   return (
     <svg
       aria-hidden="true"

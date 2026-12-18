@@ -65,7 +65,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#EFE7DA] text-[#0F3F2B] font-sans-clean">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#0B2239] font-sans-clean">
       <ScrollProgress />
       <ScrollSkydiverOverlay />
       <Navbar activeSection={activeSection} onNavigate={navigateToSection} />
